@@ -3,7 +3,8 @@
 hl.config({
     general = {
         gaps_in  = 3,
-        gaps_out = 6,  -- Theme.gap in Quickshell
+        -- No top gap: the bar has 6px under its pills. The sides are Theme.gap in Quickshell
+        gaps_out = { top = 0, right = 6, bottom = 6, left = 6 },
 
         border_size = 2,
 

@@ -1,9 +1,12 @@
 import Quickshell
 import Quickshell.Wayland
 import QtQuick
+import qs.components
 import qs.config
 
 PanelWindow {
+    id: bar
+
     required property var modelData
     screen: modelData
 
@@ -12,29 +15,20 @@ PanelWindow {
         left: true
         right: true
     }
-    margins {
-        top: Theme.gap
-        left: Theme.gap
-        right: Theme.gap
-    }
-    implicitHeight: 32
+    implicitHeight: 30 // 6px above and below the 18px pills, like the gaps around windows
     color: "transparent"
     WlrLayershell.namespace: "quickshell-bar"
 
-    Rectangle {
-        anchors.fill: parent
-        radius: Theme.radius
-        color: Theme.bgTranslucent
-        border.width: 1
-        border.color: Theme.border
+    Workspaces {
+        anchors.left: parent.left
+        anchors.leftMargin: Theme.gap // in line with the windows' left edge
+        anchors.verticalCenter: parent.verticalCenter
+        screen: bar.screen
+    }
 
-        Text {
-            anchors.centerIn: parent
-            text: Qt.formatDateTime(clock.date, "ddd d MMM  HH:mm")
-            color: Theme.text
-            font.family: Theme.font
-            font.pointSize: Theme.fontSize
-        }
+    StyledText {
+        anchors.centerIn: parent
+        text: Qt.formatDateTime(clock.date, "ddd d MMM  HH:mm")
     }
 
     SystemClock {
