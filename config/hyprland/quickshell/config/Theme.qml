@@ -9,6 +9,7 @@ Singleton {
     readonly property color border: "#4c566a"     // nord3
     readonly property color text: "#d8dee9"       // nord4
     readonly property color accent: "#88c0d0"     // nord8
+    readonly property color warning: "#ebcb8b"    // nord13
     readonly property color urgent: "#bf616a"     // nord11
 
     readonly property string font: "Inter"

@@ -31,11 +31,20 @@ PanelWindow {
         text: Qt.formatDateTime(clock.date, "ddd d MMM  HH:mm")
     }
 
-    PowerButton {
+    Row {
         anchors.right: parent.right
         anchors.rightMargin: Theme.gap // in line with the windows' right edge
         anchors.verticalCenter: parent.verticalCenter
-        screen: bar.screen
+        spacing: 10
+
+        BatteryIndicator {
+            anchors.verticalCenter: parent.verticalCenter
+        }
+
+        PowerButton {
+            anchors.verticalCenter: parent.verticalCenter
+            screen: bar.screen
+        }
     }
 
     SystemClock {
