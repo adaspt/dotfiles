@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Freeze the screen, select a region, edit it in satty (SUPER+SHIFT+S).
+# Not hyprshot: it exits as soon as slurp does, before grim has written the image.
+set -u
+
+f=$(mktemp --suffix=.png)
+hyprpicker --render-inactive --no-zoom &
+freeze=$!
+trap 'kill "$freeze" 2>/dev/null; rm -f "$f"' EXIT
+sleep 0.2  # until the frozen frame is up
+
+# Esc while selecting: slurp fails and prints nothing
+geometry=$(slurp -d) || exit 0
+# Before unfreezing, so the image is what you selected
+grim -g "$geometry" "$f"
+kill "$freeze"
+satty --filename "$f"

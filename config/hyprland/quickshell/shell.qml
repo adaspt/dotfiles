@@ -1,0 +1,23 @@
+// Reloads itself when a file changes. To see errors: pkill qs, then run qs in a terminal
+//
+//   config/      singletons with settings: Theme
+//   services/    singletons with state, no UI: audio, battery, network...
+//   components/  reusable styled pieces
+//   modules/     what you see, one folder each
+
+import Quickshell
+import QtQuick
+import qs.modules
+import qs.modules.bar
+
+ShellRoot {
+    Variants {
+        model: Quickshell.screens
+        Wallpaper {}
+    }
+
+    Variants {
+        model: Quickshell.screens
+        Bar {}
+    }
+}

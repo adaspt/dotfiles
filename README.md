@@ -40,6 +40,7 @@ GTX 1660 Super.
    - Desktop: `./setup-desktop.sh`, then restart
    - `./setup-dev.sh`: .NET, Azure CLI, Node.js
    - `./setup-gaming.sh`: Steam and GeForce NOW. On the desktop, after `setup-desktop.sh`
+   - `./setup-hypr.sh`: Hyprland with Quickshell, next to GNOME
 
 All scripts are safe to run again, e.g. after changing the repo.
 

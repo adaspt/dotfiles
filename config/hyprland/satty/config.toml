@@ -1,0 +1,7 @@
+# Options: https://github.com/Satty-org/Satty/blob/main/config.toml
+
+[general]
+copy-command = "wl-copy"
+actions-on-enter = ["save-to-clipboard", "exit"]
+# A leading ~ works, $HOME doesn't
+output-filename = "~/Pictures/Screenshots/screenshot-%Y%m%d-%H%M%S.png"

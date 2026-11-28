@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# power-menu — Lock / Suspend / Log out / Reboot / Power off in fuzzel (SUPER+Escape).
+# Log out, Reboot and Power off ask once more: Enter confirms, Esc cancels.
+#
+# Those three go through hyprshutdown: it asks every app to close properly
+# (browsers save their session, editors ask about unsaved files), then exits
+# Hyprland and runs the follow-up command. It forks into the background, so it
+# outlives this script and Hyprland itself.
+
+set -euo pipefail
+
+# menu <prompt> <lines>: show stdin as a fuzzel list, print the pick.
+menu() { fuzzel --dmenu --prompt "$1 " --lines "$2" --width 20; }
+
+# confirm <action>: the action is listed first, so Enter confirms.
+confirm() { [ "$(printf '%s\nCancel\n' "$1" | menu "$1?" 2)" = "$1" ]; }
+
+# graceful <label> [command after Hyprland exits]
+graceful() {
+    local args=(--top-label "$1")
+    [ -n "${2:-}" ] && args+=(--post-cmd "$2")
+    hyprshutdown "${args[@]}"
+}
+
+choice=$(printf '%s\n' Lock Suspend "Log out" Reboot "Power off" | menu Power 5) || exit 0
+
+case $choice in
+    Lock)        loginctl lock-session ;;
+    Suspend)     systemctl suspend ;;
+    "Log out")   confirm "Log out"   && graceful "Logging out..." ;;
+    Reboot)      confirm "Reboot"    && graceful "Rebooting..."     "systemctl reboot" ;;
+    "Power off") confirm "Power off" && graceful "Shutting down..." "systemctl poweroff" ;;
+esac
