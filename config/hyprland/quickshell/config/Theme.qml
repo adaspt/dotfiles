@@ -12,11 +12,14 @@ Singleton {
     readonly property color urgent: "#bf616a"     // nord11
 
     readonly property string font: "Inter"
+    readonly property string iconFont: "Material Symbols Rounded"
     readonly property real fontSize: 10
     readonly property int fontWeight: Font.DemiBold
 
     readonly property int radius: 10 // Hyprland's rounding
     readonly property int gap: 6     // Hyprland's side gaps_out
+    readonly property int pillSize: 18
+    readonly property int barHeight: pillSize + 2 * gap // the same gap around the pills as around windows
 
     // Copied there by setup.sh; GNOME and hyprlock use the same one
     readonly property string wallpaper: "file://" + Quickshell.env("HOME") + "/Pictures/Wallpapers/arch-01.png"

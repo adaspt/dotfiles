@@ -15,7 +15,7 @@ PanelWindow {
         left: true
         right: true
     }
-    implicitHeight: 30 // 6px above and below the 18px pills, like the gaps around windows
+    implicitHeight: Theme.barHeight
     color: "transparent"
     WlrLayershell.namespace: "quickshell-bar"
 
@@ -29,6 +29,13 @@ PanelWindow {
     StyledText {
         anchors.centerIn: parent
         text: Qt.formatDateTime(clock.date, "ddd d MMM  HH:mm")
+    }
+
+    PowerButton {
+        anchors.right: parent.right
+        anchors.rightMargin: Theme.gap // in line with the windows' right edge
+        anchors.verticalCenter: parent.verticalCenter
+        screen: bar.screen
     }
 
     SystemClock {

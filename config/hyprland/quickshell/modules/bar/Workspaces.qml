@@ -24,7 +24,7 @@ Row {
             visible: modelData.id > 0 && modelData.monitor === root.monitor
             anchors.verticalCenter: parent.verticalCenter
             width: Math.max(height, label.implicitWidth + 8) // wider only for a named workspace
-            height: 18
+            height: Theme.pillSize
             radius: Theme.radius / 2
             color: modelData.urgent ? Theme.urgent
                  : modelData.active ? Theme.accent
