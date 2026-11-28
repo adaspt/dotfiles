@@ -3,6 +3,7 @@ import Quickshell.Wayland
 import QtQuick
 import qs.components
 import qs.config
+import qs.services
 
 PanelWindow {
     id: bar
@@ -36,6 +37,11 @@ PanelWindow {
         anchors.rightMargin: Theme.gap // in line with the windows' right edge
         anchors.verticalCenter: parent.verticalCenter
         spacing: 10
+
+        Icon {
+            anchors.verticalCenter: parent.verticalCenter
+            text: NetworkStatus.icon
+        }
 
         BatteryIndicator {
             anchors.verticalCenter: parent.verticalCenter
