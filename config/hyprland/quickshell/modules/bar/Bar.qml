@@ -1,7 +1,6 @@
 import Quickshell
 import Quickshell.Wayland
 import QtQuick
-import qs.components
 import qs.config
 
 PanelWindow {
@@ -26,9 +25,9 @@ PanelWindow {
         screen: bar.screen
     }
 
-    StyledText {
+    Clock {
         anchors.centerIn: parent
-        text: Qt.formatDateTime(clock.date, "ddd d MMM  HH:mm")
+        screen: bar.screen
     }
 
     Row {
@@ -46,10 +45,5 @@ PanelWindow {
             anchors.verticalCenter: parent.verticalCenter
             screen: bar.screen
         }
-    }
-
-    SystemClock {
-        id: clock
-        precision: SystemClock.Minutes
     }
 }

@@ -1,5 +1,4 @@
 import Quickshell
-import Quickshell.Hyprland
 import Quickshell.Io
 import Quickshell.Wayland
 import QtQuick
@@ -58,7 +57,7 @@ Scope {
     PanelWindow {
         // Stays mapped while it fades out
         visible: root.shown || pill.opacity > 0
-        screen: Quickshell.screens.find(s => s.name === Hyprland.focusedMonitor?.name) ?? Quickshell.screens[0]
+        screen: Screens.focused
 
         anchors.bottom: true
         margins.bottom: Math.round(screen.height / 8)

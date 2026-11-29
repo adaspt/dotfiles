@@ -1,6 +1,7 @@
 import QtQuick
 import qs.components
 import qs.config
+import qs.services
 
 // A setting to switch on and off, two to a row in a Grid: click, or Space/Enter while focused.
 // The arrows move between tiles, and ↑/↓ past the first or last row on to the other controls.
@@ -11,9 +12,7 @@ Rectangle {
     required property string title
     property string subtitle: ""
     property bool checked: false
-    property bool showFocus: false // the ring, only while using the keyboard
     signal clicked
-    signal keyPressed
 
     readonly property color textColor: checked ? Theme.bg : Theme.text
     readonly property color baseColor: checked ? Theme.accent : Theme.border
@@ -22,7 +21,7 @@ Rectangle {
     height: 56
     radius: Theme.radius
     color: mouse.containsMouse ? Qt.lighter(baseColor, 1.15) : baseColor
-    border.width: showFocus && activeFocus ? 2 : 0
+    border.width: Menus.keyboard && activeFocus ? 2 : 0
     border.color: checked ? Theme.text : Theme.accent // seen on either
     activeFocusOnTab: true
 
@@ -36,7 +35,7 @@ Rectangle {
     }
 
     Keys.onPressed: event => {
-        tile.keyPressed();
+        Menus.keyboard = true;
         if (event.key === Qt.Key_Space || event.key === Qt.Key_Return || event.key === Qt.Key_Enter)
             tile.clicked();
         else if (event.key === Qt.Key_Left || event.key === Qt.Key_Right)

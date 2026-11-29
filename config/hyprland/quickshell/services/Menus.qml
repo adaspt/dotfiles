@@ -4,19 +4,34 @@ import Quickshell
 import Quickshell.Hyprland
 import QtQuick
 
-// Which pop-up is open: one at a time, as they'd cover each other and take the keyboard
+// Which pop-up is open and where: one at a time, as they'd cover each other and take the keyboard
 Singleton {
     id: root
 
-    property string current: "" // "launcher", "powermenu", "quicksettings", or none
+    property string current: "" // a Menu's name, or none
+    property ShellScreen screen: Quickshell.screens[0]
+    // Opened by its shortcut, or a key pressed since: focus rings show only then
+    property bool keyboard: false
 
-    function toggle(name: string): void {
-        current = current === name ? "" : name;
+    // The open one closes first: changing the screen under it would move it there.
+    // Then screen and keyboard, which the new one reads as it opens.
+    function toggle(name: string, screen: ShellScreen, byKeyboard: bool): void {
+        const opening = current !== name;
+        current = "";
+        if (!opening)
+            return;
+        root.screen = screen;
+        keyboard = byKeyboard;
+        current = name;
     }
 
     function close(name: string): void {
         if (current === name)
             current = "";
+    }
+
+    function isOpen(name: string, screen: ShellScreen): bool {
+        return current === name && root.screen === screen;
     }
 
     // Switching workspace means moving on, and the menu would keep the keyboard from its windows.

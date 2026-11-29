@@ -1,5 +1,6 @@
 import QtQuick
 import qs.config
+import qs.services
 
 // An icon to click, or Space/Enter while focused; ↑/↓ go to the previous/next control,
 // like StyledSlider
@@ -7,20 +8,18 @@ Rectangle {
     id: button
 
     required property string icon
-    property bool showFocus: false // the ring, only while using the keyboard
     signal clicked
-    signal keyPressed
 
     implicitWidth: 32
     implicitHeight: 32
     radius: Theme.radius / 2
     color: mouse.containsMouse ? Theme.border : "transparent"
-    border.width: showFocus && activeFocus ? 2 : 0
+    border.width: Menus.keyboard && activeFocus ? 2 : 0
     border.color: Theme.accent
     activeFocusOnTab: true
 
     Keys.onPressed: event => {
-        button.keyPressed();
+        Menus.keyboard = true;
         if (event.key === Qt.Key_Space || event.key === Qt.Key_Return || event.key === Qt.Key_Enter)
             button.clicked();
         else if (event.key === Qt.Key_Up || event.key === Qt.Key_Down)

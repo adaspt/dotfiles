@@ -1,6 +1,6 @@
 # To do
 
-## Productivity
+## Today
 
 - [ ] Notification history
 - [ ] Do Not Disturb
@@ -8,6 +8,7 @@
 - [ ] Slide-out animation when a notification closes
 - [ ] Calendar
 - [ ] To-do
+- [ ] Reminders
 - [ ] Media playing
 
 ## Quick settings tiles

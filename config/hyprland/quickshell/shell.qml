@@ -15,6 +15,9 @@ import qs.modules.bar
 import qs.modules.launcher
 import qs.modules.notifications
 import qs.modules.osd
+import qs.modules.powermenu
+import qs.modules.quicksettings
+import qs.modules.today
 
 ShellRoot {
     Variants {
@@ -29,5 +32,8 @@ ShellRoot {
 
     NotificationPopups {}
     Launcher {}
+    PowerMenu {}
+    QuickSettings {}
+    Today {}
     Osd {}
 }

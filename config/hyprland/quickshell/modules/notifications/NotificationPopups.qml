@@ -1,12 +1,11 @@
 import Quickshell
-import Quickshell.Hyprland
 import Quickshell.Wayland
 import QtQuick
 import qs.config
 import qs.services
 
 PanelWindow {
-    screen: Quickshell.screens.find(s => s.name === Hyprland.focusedMonitor?.name) ?? Quickshell.screens[0]
+    screen: Screens.focused
     // Not the ListView's count: it doesn't update while the window is hidden
     visible: Notifications.count > 0
 

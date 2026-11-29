@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls.Basic
 import qs.config
+import qs.services
 
 // A 0 to 1 slider that follows level and reports moved(). Keys: ←/→ by stepSize, Home/End
 // (Slider's own), ↑/↓ to the previous/next control, like Tab. The mouse wheel moves it too.
@@ -8,8 +9,6 @@ Slider {
     id: slider
 
     required property real level
-    property bool showFocus: false // the ring, only while using the keyboard
-    signal keyPressed
 
     from: 0
     to: 1
@@ -24,7 +23,7 @@ Slider {
     }
 
     Keys.onPressed: event => {
-        slider.keyPressed();
+        Menus.keyboard = true;
         if (event.key === Qt.Key_Up || event.key === Qt.Key_Down)
             nextItemInFocusChain(event.key === Qt.Key_Down).forceActiveFocus(Qt.TabFocusReason);
         else
@@ -54,7 +53,7 @@ Slider {
         height: 16
         radius: 8
         color: Theme.text
-        border.width: slider.showFocus && slider.activeFocus ? 3 : 0
+        border.width: Menus.keyboard && slider.activeFocus ? 3 : 0
         border.color: Theme.accent
     }
 }

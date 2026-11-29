@@ -1,23 +1,14 @@
-pragma Singleton
-
 import Quickshell
-import Quickshell.Hyprland
-import Quickshell.Io
-import Quickshell.Wayland
 import QtQuick
 import qs.components
 import qs.config
 import qs.services
 
-Singleton {
+Menu {
     id: root
 
-    readonly property bool open: Menus.current === "powermenu"
-    property ShellScreen screen: Quickshell.screens[0]
     property int current: -1 // the row the keyboard or mouse is on
     property int armed: -1   // the row waiting for its confirming second press
-
-    onCurrentChanged: if (current !== armed) armed = -1
 
     readonly property var actions: [
         { icon: "lock", label: "Lock", command: ["loginctl", "lock-session"] },
@@ -31,14 +22,16 @@ Singleton {
           command: ["hyprshutdown", "--top-label", "Shutting down...", "--post-cmd", "systemctl poweroff"] },
     ]
 
-    function toggle(screen: ShellScreen): void {
-        if (!open) {
-            root.screen = screen;
-            current = -1;
-            armed = -1;
-            pointer.reset();
-        }
-        Menus.toggle("powermenu");
+    name: "powermenu" // SUPER+Escape
+    panelWidth: 180
+    inset: Theme.gap
+
+    onCurrentChanged: if (current !== armed) armed = -1
+    // From the keyboard on the first row, ready for Enter
+    onOpened: {
+        current = Menus.keyboard ? 0 : -1;
+        armed = -1;
+        pointer.reset();
     }
 
     function activate(index: int): void {
@@ -47,134 +40,79 @@ Singleton {
             armed = index;
             return;
         }
-        Menus.close("powermenu");
+        Menus.close(name);
         // Detached, so hyprshutdown outlives Quickshell when Hyprland exits
         Quickshell.execDetached(action.command);
     }
 
-    // SUPER+Escape: qs ipc call powermenu toggle
-    IpcHandler {
-        target: "powermenu"
+    Column {
+        id: rows
 
-        function toggle(): void {
-            root.toggle(Quickshell.screens.find(s => s.name === Hyprland.focusedMonitor?.name) ?? Quickshell.screens[0]);
-            if (root.open)
-                root.current = 0;
-        }
-    }
+        width: parent.width
+        focus: true
 
-    // The whole screen, so a click anywhere outside the menu closes it
-    PanelWindow {
-        visible: root.open
-        screen: root.screen
-
-        anchors {
-            top: true
-            bottom: true
-            left: true
-            right: true
-        }
-        exclusionMode: ExclusionMode.Ignore
-        color: "transparent"
-        WlrLayershell.layer: WlrLayer.Overlay
-        WlrLayershell.namespace: "quickshell-powermenu"
-        WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
-
-        MouseArea {
-            anchors.fill: parent
-            onClicked: Menus.close("powermenu")
+        Keys.onPressed: event => {
+            const count = root.actions.length;
+            if (event.key === Qt.Key_Down)
+                root.current = (root.current + 1) % count;
+            else if (event.key === Qt.Key_Up)
+                root.current = root.current <= 0 ? count - 1 : root.current - 1;
+            else if ((event.key === Qt.Key_Return || event.key === Qt.Key_Enter) && root.current >= 0)
+                root.activate(root.current);
+            else
+                return;
+            event.accepted = true;
         }
 
-        Rectangle {
-            anchors.top: parent.top
-            anchors.right: parent.right
-            anchors.topMargin: Theme.barHeight
-            anchors.rightMargin: Theme.gap
-            width: 180
-            height: rows.implicitHeight + 2 * Theme.gap
-            radius: Theme.radius
-            color: Theme.surface
-            border.width: 1
-            border.color: Theme.border
+        PointerMoves {
+            id: pointer
 
-            focus: true
-            Keys.onPressed: event => {
-                const count = root.actions.length;
-                if (event.key === Qt.Key_Escape)
-                    Menus.close("powermenu");
-                else if (event.key === Qt.Key_Down)
-                    root.current = (root.current + 1) % count;
-                else if (event.key === Qt.Key_Up)
-                    root.current = root.current <= 0 ? count - 1 : root.current - 1;
-                else if ((event.key === Qt.Key_Return || event.key === Qt.Key_Enter) && root.current >= 0)
-                    root.activate(root.current);
-                else
-                    return;
-                event.accepted = true;
+            onMoved: position => {
+                const row = rows.childAt(position.x, position.y);
+                if (row?.index !== undefined)
+                    root.current = row.index;
             }
+        }
 
-            // Clicks between the rows don't reach the closing MouseArea behind
-            MouseArea {
-                anchors.fill: parent
-            }
+        Repeater {
+            model: root.actions
 
-            Column {
-                id: rows
+            Rectangle {
+                id: row
 
-                anchors.fill: parent
-                anchors.margins: Theme.gap
+                required property var modelData
+                required property int index
+                readonly property bool armed: root.armed === index
 
-                PointerMoves {
-                    id: pointer
+                width: rows.width
+                height: 30
+                radius: Theme.radius / 2
+                color: armed ? Theme.urgent
+                     : root.current === index ? Theme.border
+                     : "transparent"
 
-                    onMoved: position => {
-                        const row = rows.childAt(position.x, position.y);
-                        if (row?.index !== undefined)
-                            root.current = row.index;
+                Row {
+                    anchors.left: parent.left
+                    anchors.leftMargin: 8
+                    anchors.verticalCenter: parent.verticalCenter
+                    spacing: 10
+
+                    Icon {
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: row.modelData.icon
+                        color: row.armed ? Theme.bg : Theme.text
+                    }
+
+                    StyledText {
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: row.armed ? row.modelData.label + "?" : row.modelData.label
+                        color: row.armed ? Theme.bg : Theme.text
                     }
                 }
 
-                Repeater {
-                    model: root.actions
-
-                    Rectangle {
-                        id: row
-
-                        required property var modelData
-                        required property int index
-                        readonly property bool armed: root.armed === index
-
-                        width: rows.width
-                        height: 30
-                        radius: Theme.radius / 2
-                        color: armed ? Theme.urgent
-                             : root.current === index ? Theme.border
-                             : "transparent"
-
-                        Row {
-                            anchors.left: parent.left
-                            anchors.leftMargin: 8
-                            anchors.verticalCenter: parent.verticalCenter
-                            spacing: 10
-
-                            Icon {
-                                anchors.verticalCenter: parent.verticalCenter
-                                text: row.modelData.icon
-                                color: row.armed ? Theme.bg : Theme.text
-                            }
-
-                            StyledText {
-                                anchors.verticalCenter: parent.verticalCenter
-                                text: row.armed ? row.modelData.label + "?" : row.modelData.label
-                                color: row.armed ? Theme.bg : Theme.text
-                            }
-                        }
-
-                        MouseArea {
-                            anchors.fill: parent
-                            onClicked: root.activate(row.index)
-                        }
-                    }
+                MouseArea {
+                    anchors.fill: parent
+                    onClicked: root.activate(row.index)
                 }
             }
         }

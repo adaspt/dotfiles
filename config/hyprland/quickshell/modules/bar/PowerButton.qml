@@ -2,13 +2,13 @@ import Quickshell
 import QtQuick
 import qs.components
 import qs.config
-import qs.modules.powermenu
+import qs.services
 
+// A single icon, so no pill (BarPill): it lights up on hover and while the menu is open
 Item {
     id: button
 
     required property ShellScreen screen
-    readonly property bool open: PowerMenu.open && PowerMenu.screen === screen
 
     width: Theme.pillSize
     height: Theme.pillSize
@@ -16,11 +16,20 @@ Item {
     Icon {
         anchors.centerIn: parent
         text: "power_settings_new"
-        color: button.open ? Theme.accent : Theme.text
+        color: mouse.containsMouse || Menus.isOpen("powermenu", button.screen) ? Theme.accent : Theme.text
+
+        Behavior on color {
+            ColorAnimation {
+                duration: 100
+            }
+        }
     }
 
     MouseArea {
+        id: mouse
+
         anchors.fill: parent
-        onClicked: PowerMenu.toggle(button.screen)
+        hoverEnabled: true
+        onClicked: Menus.toggle("powermenu", button.screen, false)
     }
 }
