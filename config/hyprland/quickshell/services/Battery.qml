@@ -14,6 +14,11 @@ Singleton {
     readonly property bool charging: !UPower.onBattery
     readonly property bool low: !charging && percent <= 20
     readonly property bool critical: !charging && percent <= 10
+    readonly property bool full: device.state === UPowerDeviceState.FullyCharged
+    // Plugged in but held, like at a charge limit (charge-end-threshold in upower -i)
+    readonly property bool notCharging: device.state === UPowerDeviceState.PendingCharge
+    readonly property real timeToEmpty: device.timeToEmpty // seconds, 0 while UPower doesn't know yet
+    readonly property real timeToFull: device.timeToFull
 
     readonly property string icon: charging ? "battery_android_bolt"
                                  : critical ? "battery_android_alert"

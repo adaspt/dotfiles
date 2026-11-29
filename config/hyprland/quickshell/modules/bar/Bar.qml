@@ -3,7 +3,6 @@ import Quickshell.Wayland
 import QtQuick
 import qs.components
 import qs.config
-import qs.services
 
 PanelWindow {
     id: bar
@@ -38,19 +37,9 @@ PanelWindow {
         anchors.verticalCenter: parent.verticalCenter
         spacing: 10
 
-        Icon {
+        StatusGroup {
             anchors.verticalCenter: parent.verticalCenter
-            text: NetworkStatus.icon
-        }
-
-        Icon {
-            anchors.verticalCenter: parent.verticalCenter
-            visible: Audio.available
-            text: Audio.icon
-        }
-
-        BatteryIndicator {
-            anchors.verticalCenter: parent.verticalCenter
+            screen: bar.screen
         }
 
         PowerButton {

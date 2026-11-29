@@ -19,6 +19,28 @@ Singleton {
                                  : level < 0.67 ? "brightness_medium"
                                  : "brightness_high"
 
+    // A dragged slider sends many levels: one brightnessctl at a time, then the latest.
+    // -e4 -n2 like the keys in hypr/binds.lua, so the levels mean the same.
+    property real pending: -1
+
+    function setLevel(value: real): void {
+        pending = value;
+        if (!setter.running)
+            applyPending();
+    }
+
+    function applyPending(): void {
+        setter.command = ["brightnessctl", "-q", "-e4", "-n2", "set", Math.round(pending * 100) + "%"];
+        pending = -1;
+        setter.running = true;
+    }
+
+    Process {
+        id: setter
+
+        onExited: if (root.pending >= 0) root.applyPending()
+    }
+
     // brightnessctl -m prints "device,class,current,percent,max", a line per device
     Process {
         running: true

@@ -11,7 +11,7 @@ import qs.services
 Scope {
     id: root
 
-    property bool open: false
+    readonly property bool open: Menus.current === "launcher"
     property ShellScreen screen: Quickshell.screens[0]
     readonly property string query: input.text
     readonly property bool searching: Apps.normalize(query) !== "" // else the running apps show
@@ -30,14 +30,14 @@ Scope {
             pointer.reset();
             Hyprland.refreshToplevels(); // for which window Apps.open() goes to
         }
-        open = !open;
+        Menus.toggle("launcher");
     }
 
     function activate(index: int, fresh: bool): void {
         const entry = results[index];
         if (!entry)
             return;
-        open = false;
+        Menus.close("launcher");
         Apps.open(entry, fresh);
     }
 
@@ -69,7 +69,7 @@ Scope {
 
         MouseArea {
             anchors.fill: parent
-            onClicked: root.open = false
+            onClicked: Menus.close("launcher")
         }
 
         Rectangle {
@@ -133,7 +133,7 @@ Scope {
                         Keys.onPressed: event => {
                             const count = root.results.length;
                             if (event.key === Qt.Key_Escape)
-                                root.open = false;
+                                Menus.close("launcher");
                             else if ((event.key === Qt.Key_Down || event.key === Qt.Key_Tab) && count > 0)
                                 root.current = (root.current + 1) % count;
                             else if ((event.key === Qt.Key_Up || event.key === Qt.Key_Backtab) && count > 0)

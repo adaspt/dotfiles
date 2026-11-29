@@ -8,6 +8,7 @@ hl.bind(mainMod .. " + space",  hl.dsp.exec_cmd("qs ipc call launcher toggle"))
 hl.bind(mainMod .. " + SHIFT + space", hl.dsp.exec_cmd("hyprctl switchxkblayout all next"))
 hl.bind(mainMod .. " + Q",      hl.dsp.window.close())
 hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("qs ipc call powermenu toggle"))
+hl.bind(mainMod .. " + S",      hl.dsp.exec_cmd("qs ipc call quicksettings toggle"))
 hl.bind(mainMod .. " + L",      hl.dsp.exec_cmd("loginctl lock-session")) -- hypridle runs the lock screen
 
 hl.bind(mainMod .. " + F",         hl.dsp.window.fullscreen({ mode = "maximized",  action = "toggle" }))

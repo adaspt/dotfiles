@@ -7,11 +7,12 @@ import Quickshell.Wayland
 import QtQuick
 import qs.components
 import qs.config
+import qs.services
 
 Singleton {
     id: root
 
-    property bool open: false
+    readonly property bool open: Menus.current === "powermenu"
     property ShellScreen screen: Quickshell.screens[0]
     property int current: -1 // the row the keyboard or mouse is on
     property int armed: -1   // the row waiting for its confirming second press
@@ -37,7 +38,7 @@ Singleton {
             armed = -1;
             pointer.reset();
         }
-        open = !open;
+        Menus.toggle("powermenu");
     }
 
     function activate(index: int): void {
@@ -46,7 +47,7 @@ Singleton {
             armed = index;
             return;
         }
-        open = false;
+        Menus.close("powermenu");
         // Detached, so hyprshutdown outlives Quickshell when Hyprland exits
         Quickshell.execDetached(action.command);
     }
@@ -81,7 +82,7 @@ Singleton {
 
         MouseArea {
             anchors.fill: parent
-            onClicked: root.open = false
+            onClicked: Menus.close("powermenu")
         }
 
         Rectangle {
@@ -100,7 +101,7 @@ Singleton {
             Keys.onPressed: event => {
                 const count = root.actions.length;
                 if (event.key === Qt.Key_Escape)
-                    root.open = false;
+                    Menus.close("powermenu");
                 else if (event.key === Qt.Key_Down)
                     root.current = (root.current + 1) % count;
                 else if (event.key === Qt.Key_Up)
