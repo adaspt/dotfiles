@@ -21,8 +21,12 @@ Singleton {
 
     // A window's app id is mostly its .desktop file's name or StartupWMClass. Shown apps first:
     // heuristicLookup can return a NoDisplay twin, like the one T3 Code adds for its links.
+    // Without an app id, none: most entries have no StartupWMClass, so "" would match the
+    // first of them A to Z, Advanced Network Configuration.
     function entryOf(window: HyprlandToplevel): DesktopEntry {
-        const appId = window.wayland?.appId ?? window.lastIpcObject.class ?? "";
+        const appId = window.wayland?.appId || window.lastIpcObject.class || "";
+        if (!appId)
+            return null;
         const id = appId.toLowerCase();
         const fallback = DesktopEntries.heuristicLookup(appId)?.id;
         return all.find(e => e.id.toLowerCase() === id || e.startupClass.toLowerCase() === id)
