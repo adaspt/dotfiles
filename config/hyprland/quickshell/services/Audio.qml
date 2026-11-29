@@ -9,6 +9,8 @@ Singleton {
     readonly property bool available: sink?.ready ?? false
     readonly property real volume: sink?.audio?.volume ?? 0 // 0 to 1, above 1 if something boosts it
     readonly property bool muted: sink?.audio?.muted ?? false
+    readonly property PwNode source: Pipewire.defaultAudioSource
+    readonly property bool micMuted: source?.audio?.muted ?? false
 
     readonly property string icon: muted ? "volume_off"
                                  : volume === 0 ? "volume_mute"
@@ -17,6 +19,6 @@ Singleton {
 
     // A node's audio properties stay empty unless something tracks it
     PwObjectTracker {
-        objects: [Pipewire.defaultAudioSink]
+        objects: [Pipewire.defaultAudioSink, Pipewire.defaultAudioSource]
     }
 }

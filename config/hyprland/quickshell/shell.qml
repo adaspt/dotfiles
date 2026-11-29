@@ -14,6 +14,7 @@ import qs.modules
 import qs.modules.bar
 import qs.modules.launcher
 import qs.modules.notifications
+import qs.modules.osd
 
 ShellRoot {
     Variants {
@@ -28,4 +29,5 @@ ShellRoot {
 
     NotificationPopups {}
     Launcher {}
+    Osd {}
 }
