@@ -12,6 +12,7 @@ import Quickshell
 import QtQuick
 import qs.modules
 import qs.modules.bar
+import qs.modules.launcher
 import qs.modules.notifications
 
 ShellRoot {
@@ -26,4 +27,5 @@ ShellRoot {
     }
 
     NotificationPopups {}
+    Launcher {}
 }

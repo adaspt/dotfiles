@@ -27,15 +27,13 @@ packages=(
     satty
     playerctl
     hyprshutdown
-
-    fuzzel  # until Quickshell has its own launcher
 )
 sudo pacman -Syu --needed --noconfirm "${packages[@]}"
 
 # Whole folders, not file by file like config/home, so new files show up without
 # running this again
 echo "==> Linking config/hyprland into ~/.config"
-for name in hypr quickshell fuzzel satty; do
+for name in hypr quickshell satty; do
     ln -sfnT "$CONFIG_DIR/$name" "$HOME/.config/$name"
 done
 # satty's output-filename

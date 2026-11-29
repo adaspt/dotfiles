@@ -11,7 +11,7 @@ Singleton {
     readonly property color accent: "#88c0d0"     // nord8
     readonly property color warning: "#ebcb8b"    // nord13
     readonly property color urgent: "#bf616a"     // nord11
-    // Pop-ups: menus and notifications. fuzzel.ini and hyprlock.conf use the same (d9)
+    // Pop-ups: menus, notifications, the launcher. hyprlock.conf uses the same (d9)
     readonly property color surface: Qt.alpha(bg, 0.85)
 
     readonly property string font: "Inter"

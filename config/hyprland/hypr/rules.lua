@@ -46,12 +46,3 @@ hl.layer_rule({
     blur         = true,
     ignore_alpha = 0.5,
 })
-
--- fuzzel's namespace is set in fuzzel.ini
-hl.layer_rule({
-    name  = "blur-fuzzel",
-    match = { namespace = "^launcher$" },
-
-    blur         = true,
-    ignore_alpha = 0.5,
-})

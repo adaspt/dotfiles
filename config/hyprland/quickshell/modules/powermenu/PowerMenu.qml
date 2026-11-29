@@ -35,6 +35,7 @@ Singleton {
             root.screen = screen;
             current = -1;
             armed = -1;
+            pointer.reset();
         }
         open = !open;
     }
@@ -122,6 +123,16 @@ Singleton {
                 anchors.fill: parent
                 anchors.margins: Theme.gap
 
+                PointerMoves {
+                    id: pointer
+
+                    onMoved: position => {
+                        const row = rows.childAt(position.x, position.y);
+                        if (row?.index !== undefined)
+                            root.current = row.index;
+                    }
+                }
+
                 Repeater {
                     model: root.actions
 
@@ -160,8 +171,6 @@ Singleton {
 
                         MouseArea {
                             anchors.fill: parent
-                            hoverEnabled: true
-                            onEntered: root.current = row.index
                             onClicked: root.activate(row.index)
                         }
                     }
