@@ -26,10 +26,11 @@
 ## Launcher
 
 - [ ] Order by most used or favorites
-- [ ] Shortcuts to apps
+- [x] Shortcuts to apps
 - [ ] One shared icon lookup
 
 ## Other
 
 - [ ] Lock screen in Quickshell
 - [ ] Tray icons in the bar
+- [ ] Show input sources

@@ -14,7 +14,7 @@ Menu {
     property int current: 0
     readonly property list<DesktopEntry> results: Apps.search(query)
     readonly property int rowHeight: 36
-    readonly property int maxRows: 8
+    readonly property int maxRows: 9 // all with Ctrl+1 to 9 in sight
 
     name: "launcher" // SUPER+Space
     position: "spotlight"
@@ -28,12 +28,28 @@ Menu {
         Hyprland.refreshToplevels(); // for which window Apps.open() goes to
     }
 
+    // The number row by its place, not what it types: in the lt layout it types ą, č, ę...
+    // xkb keycodes 10 to 18 are 1 to 9.
+    function numberKey(event: KeyEvent): int {
+        const n = event.nativeScanCode - 9;
+        return n >= 1 && n <= 9 ? n : 0;
+    }
+
     function activate(index: int, fresh: bool): void {
         const entry = results[index];
         if (!entry)
             return;
         Menus.close(name);
         Apps.open(entry, fresh);
+    }
+
+    // The shortcut column's width, the same on every row
+    TextMetrics {
+        id: shortcutWidth
+
+        font.family: Theme.font
+        font.pointSize: Theme.fontSize
+        text: "Ctrl+0"
     }
 
     Column {
@@ -78,9 +94,13 @@ Menu {
                     font: input.font
                 }
 
+                // Ctrl+1 to 9 open those rows, with Shift a new window, like Ctrl+Enter
                 Keys.onPressed: event => {
                     const count = root.results.length;
-                    if ((event.key === Qt.Key_Down || event.key === Qt.Key_Tab) && count > 0)
+                    const number = event.modifiers & Qt.ControlModifier ? root.numberKey(event) : 0;
+                    if (number > 0)
+                        root.activate(number - 1, (event.modifiers & Qt.ShiftModifier) !== 0);
+                    else if ((event.key === Qt.Key_Down || event.key === Qt.Key_Tab) && count > 0)
                         root.current = (root.current + 1) % count;
                     else if ((event.key === Qt.Key_Up || event.key === Qt.Key_Backtab) && count > 0)
                         root.current = (root.current - 1 + count) % count;
@@ -163,14 +183,28 @@ Menu {
                 Rectangle {
                     id: dot
 
-                    anchors.right: parent.right
-                    anchors.rightMargin: 12
+                    anchors.right: shortcut.left
+                    anchors.rightMargin: 10
                     anchors.verticalCenter: parent.verticalCenter
                     visible: root.searching && Apps.runningIds.includes(row.modelData.id)
                     width: 6
                     height: 6
                     radius: 3
                     color: Theme.accent
+                }
+
+                // As wide on every row, so the dots line up
+                StyledText {
+                    id: shortcut
+
+                    anchors.right: parent.right
+                    anchors.rightMargin: 12
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: shortcutWidth.width
+                    horizontalAlignment: Text.AlignRight
+                    text: row.index < 9 ? `Ctrl+${row.index + 1}` : ""
+                    color: Qt.alpha(Theme.text, 0.45)
+                    font.weight: Font.Normal
                 }
 
                 MouseArea {
