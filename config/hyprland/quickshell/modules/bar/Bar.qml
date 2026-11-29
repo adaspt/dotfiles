@@ -36,6 +36,10 @@ PanelWindow {
         anchors.verticalCenter: parent.verticalCenter
         spacing: 10
 
+        InputSource {
+            anchors.verticalCenter: parent.verticalCenter
+        }
+
         StatusGroup {
             anchors.verticalCenter: parent.verticalCenter
             screen: bar.screen

@@ -8,16 +8,22 @@ import qs.services
 
 // Volume, microphone and brightness for a moment after their keys, like GNOME's.
 // The keys show it (hypr/binds.lua), not the values changing: hypridle dims the screen
-// and restores it, and that shouldn't pop up.
+// and restores it, and that shouldn't pop up. The keyboard layout shows when it changes,
+// however it's switched; the key would show it before the new name is known.
 Scope {
     id: root
 
-    property string kind: "volume" // or "mic", "brightness"
+    property string kind: "volume" // or "mic", "brightness", "layout"
     property bool shown: false
 
     readonly property string icon: kind === "mic" ? (Audio.micMuted ? "mic_off" : "mic")
                                  : kind === "brightness" ? Brightness.icon
+                                 : kind === "layout" ? "keyboard"
                                  : Audio.icon
+    // Text instead of a level bar
+    readonly property string text: kind === "mic" ? (Audio.micMuted ? "Microphone off" : "Microphone on")
+                                 : kind === "layout" ? Keyboard.name
+                                 : ""
     readonly property real level: kind === "brightness" ? Brightness.level : Math.min(Audio.volume, 1)
     // Also starts Brightness with the shell: a singleton starts on first use, and at the first
     // key press it wouldn't have found the backlight yet
@@ -44,6 +50,14 @@ Scope {
         function brightness(): void {
             if (root.backlight) // without one an empty bar would mean nothing
                 root.show("brightness");
+        }
+    }
+
+    Connections {
+        target: Keyboard
+
+        function onSwitched(): void {
+            root.show("layout");
         }
     }
 
@@ -98,7 +112,7 @@ Scope {
 
             // Muted shows where the volume will come back to, greyed
             Rectangle {
-                visible: root.kind !== "mic"
+                visible: root.text === ""
                 anchors.left: icon.right
                 anchors.leftMargin: 14
                 anchors.right: parent.right
@@ -117,11 +131,11 @@ Scope {
             }
 
             StyledText {
-                visible: root.kind === "mic"
+                visible: root.text !== ""
                 anchors.left: icon.right
                 anchors.leftMargin: 14
                 anchors.verticalCenter: parent.verticalCenter
-                text: Audio.micMuted ? "Microphone off" : "Microphone on"
+                text: root.text
                 font.pointSize: 11
             }
         }
