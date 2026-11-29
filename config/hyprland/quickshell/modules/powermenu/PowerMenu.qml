@@ -91,7 +91,7 @@ Singleton {
             width: 180
             height: rows.implicitHeight + 2 * Theme.gap
             radius: Theme.radius
-            color: Qt.alpha(Theme.bg, 0.88) // like fuzzel and mako, blurred behind
+            color: Theme.surface
             border.width: 1
             border.color: Theme.border
 

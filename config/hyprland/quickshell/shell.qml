@@ -1,3 +1,6 @@
+//@ pragma IconTheme Adwaita
+// Without a theme Qt finds no icons for notifications; Adwaita is GNOME's. Pragmas go first.
+
 // Reloads itself when a file changes. To see errors: pkill qs, then run qs in a terminal
 //
 //   config/      singletons with settings: Theme
@@ -9,6 +12,7 @@ import Quickshell
 import QtQuick
 import qs.modules
 import qs.modules.bar
+import qs.modules.notifications
 
 ShellRoot {
     Variants {
@@ -20,4 +24,6 @@ ShellRoot {
         model: Quickshell.screens
         Bar {}
     }
+
+    NotificationPopups {}
 }

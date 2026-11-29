@@ -38,26 +38,19 @@ hl.window_rule({
 -- Blur behind the shell's translucent windows. Every Quickshell window sets a
 -- WlrLayershell.namespace starting with quickshell-, except the wallpaper.
 -- ignore_alpha skips fully transparent pixels, so rounded corners stay crisp.
+-- The pattern has to match the whole namespace: ^quickshell- alone matches nothing.
 hl.layer_rule({
     name  = "blur-quickshell",
-    match = { namespace = "^quickshell-" },
+    match = { namespace = "^quickshell-.*" },
 
     blur         = true,
     ignore_alpha = 0.5,
 })
 
--- fuzzel's namespace is set in fuzzel.ini; mako's is its default
+-- fuzzel's namespace is set in fuzzel.ini
 hl.layer_rule({
     name  = "blur-fuzzel",
     match = { namespace = "^launcher$" },
-
-    blur         = true,
-    ignore_alpha = 0.5,
-})
-
-hl.layer_rule({
-    name  = "blur-mako",
-    match = { namespace = "^notifications$" },
 
     blur         = true,
     ignore_alpha = 0.5,

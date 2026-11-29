@@ -28,16 +28,14 @@ packages=(
     playerctl
     hyprshutdown
 
-    # Until Quickshell has its own
-    fuzzel
-    mako  # remove it along with adding Quickshell's: both want org.freedesktop.Notifications
+    fuzzel  # until Quickshell has its own launcher
 )
 sudo pacman -Syu --needed --noconfirm "${packages[@]}"
 
 # Whole folders, not file by file like config/home, so new files show up without
 # running this again
 echo "==> Linking config/hyprland into ~/.config"
-for name in hypr quickshell fuzzel mako satty; do
+for name in hypr quickshell fuzzel satty; do
     ln -sfnT "$CONFIG_DIR/$name" "$HOME/.config/$name"
 done
 # satty's output-filename
