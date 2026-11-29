@@ -71,7 +71,7 @@ Scope {
     PanelWindow {
         // Stays mapped while it fades out
         visible: root.shown || pill.opacity > 0
-        screen: Screens.focused
+        screen: Screens.primary
 
         anchors.bottom: true
         margins.bottom: Math.round(screen.height / 8)

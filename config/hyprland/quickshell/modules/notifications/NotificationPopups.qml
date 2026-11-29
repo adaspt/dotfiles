@@ -5,7 +5,7 @@ import qs.config
 import qs.services
 
 PanelWindow {
-    screen: Screens.focused
+    screen: Screens.primary
     // Not the ListView's count: it doesn't update while the window is hidden
     visible: Notifications.popups.length > 0
 
