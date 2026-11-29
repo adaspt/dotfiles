@@ -1,0 +1,34 @@
+# To do
+
+## Productivity
+
+- [ ] Notification history
+- [ ] Do Not Disturb
+- [ ] Unread dot
+- [ ] Slide-out animation when a notification closes
+- [ ] Calendar
+- [ ] To-do
+- [ ] Media playing
+
+## Quick settings tiles
+
+- [ ] Wi-Fi
+- [ ] Bluetooth
+- [ ] Power mode
+- [ ] Keep awake
+- [ ] Microphone
+- [ ] Do Not Disturb (needs notification work first)
+- [ ] Night light (needs `hyprsunset`)
+- [ ] Dark style (shared with GNOME)
+- [ ] Tailscale (not installed yet)
+
+## Launcher
+
+- [ ] Order by most used or favorites
+- [ ] Shortcuts to apps
+- [ ] One shared icon lookup
+
+## Other
+
+- [ ] Lock screen in Quickshell
+- [ ] Tray icons in the bar
