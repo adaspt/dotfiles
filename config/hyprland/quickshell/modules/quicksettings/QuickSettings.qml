@@ -65,7 +65,7 @@ Singleton {
         WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
 
         // The first control, each time it opens
-        onVisibleChanged: if (visible) volumeSlider.forceActiveFocus(Qt.TabFocusReason)
+        onVisibleChanged: if (visible) content.nextItemInFocusChain(true).forceActiveFocus(Qt.TabFocusReason)
 
         MouseArea {
             anchors.fill: parent
@@ -130,6 +130,26 @@ Singleton {
                         }
                     }
 
+                    Grid {
+                        width: parent.width
+                        columns: 2
+                        spacing: 8
+
+                        Tile {
+                            visible: Vpn.available
+                            icon: Vpn.active ? "vpn_key" : "vpn_key_off"
+                            title: "VPN"
+                            subtitle: Vpn.failed ? "Couldn't connect"
+                                    : Vpn.state === "activating" ? "Connecting…"
+                                    : Vpn.state === "deactivating" ? "Disconnecting…"
+                                    : Vpn.name
+                            checked: Vpn.active
+                            showFocus: root.keyboard
+                            onKeyPressed: root.keyboard = true
+                            onClicked: Vpn.toggle()
+                        }
+                    }
+
                     // The sliders last: the least used
 
                     Row {
@@ -147,8 +167,6 @@ Singleton {
                         }
 
                         StyledSlider {
-                            id: volumeSlider
-
                             anchors.verticalCenter: parent.verticalCenter
                             width: parent.width - muteButton.width - parent.spacing
                             enabled: Audio.available

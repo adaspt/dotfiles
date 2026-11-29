@@ -44,6 +44,14 @@ Rectangle {
             text: NetworkStatus.icon
         }
 
+        // After the network, like GNOME; dimmed until connected
+        Icon {
+            anchors.verticalCenter: parent.verticalCenter
+            visible: Vpn.active
+            opacity: Vpn.connected ? 1 : 0.5
+            text: "vpn_key"
+        }
+
         Icon {
             anchors.verticalCenter: parent.verticalCenter
             visible: Audio.available
