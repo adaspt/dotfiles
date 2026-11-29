@@ -43,6 +43,12 @@ PanelWindow {
             text: NetworkStatus.icon
         }
 
+        Icon {
+            anchors.verticalCenter: parent.verticalCenter
+            visible: Audio.available
+            text: Audio.icon
+        }
+
         BatteryIndicator {
             anchors.verticalCenter: parent.verticalCenter
         }

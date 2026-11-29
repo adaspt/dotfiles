@@ -1,0 +1,22 @@
+pragma Singleton
+
+import Quickshell
+import Quickshell.Services.Pipewire
+import QtQuick
+
+Singleton {
+    readonly property PwNode sink: Pipewire.defaultAudioSink
+    readonly property bool available: sink?.ready ?? false
+    readonly property real volume: sink?.audio?.volume ?? 0 // 0 to 1, above 1 if something boosts it
+    readonly property bool muted: sink?.audio?.muted ?? false
+
+    readonly property string icon: muted ? "volume_off"
+                                 : volume === 0 ? "volume_mute"
+                                 : volume < 0.5 ? "volume_down"
+                                 : "volume_up"
+
+    // A node's audio properties stay empty unless something tracks it
+    PwObjectTracker {
+        objects: [Pipewire.defaultAudioSink]
+    }
+}
