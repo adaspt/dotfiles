@@ -2,9 +2,9 @@
 
 ## Today
 
-- [ ] Notification history
+- [x] Notification history
 - [ ] Do Not Disturb
-- [ ] Unread dot
+- [x] Unread dot
 - [ ] Slide-out animation when a notification closes
 - [ ] Calendar
 - [ ] To-do
