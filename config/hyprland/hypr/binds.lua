@@ -25,6 +25,19 @@ hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
 hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
 
+-- Past a monitor's edge onto the next one, like GNOME's SUPER+SHIFT+Left/Right
+hl.bind(mainMod .. " + SHIFT + left",  hl.dsp.window.move({ direction = "left" }))
+hl.bind(mainMod .. " + SHIFT + right", hl.dsp.window.move({ direction = "right" }))
+hl.bind(mainMod .. " + SHIFT + up",    hl.dsp.window.move({ direction = "up" }))
+hl.bind(mainMod .. " + SHIFT + down",  hl.dsp.window.move({ direction = "down" }))
+
+-- Resize: - and = for width, with SHIFT for height. Keycodes, not
+-- keysyms, so they work in the Lithuanian layout too, where = types ž.
+hl.bind(mainMod .. " + code:20",         hl.dsp.window.resize({ x = -100, y = 0,    relative = true }), { repeating = true })
+hl.bind(mainMod .. " + code:21",         hl.dsp.window.resize({ x = 100,  y = 0,    relative = true }), { repeating = true })
+hl.bind(mainMod .. " + SHIFT + code:20", hl.dsp.window.resize({ x = 0,    y = -100, relative = true }), { repeating = true })
+hl.bind(mainMod .. " + SHIFT + code:21", hl.dsp.window.resize({ x = 0,    y = 100,  relative = true }), { repeating = true })
+
 for i = 1, 10 do
     local key = i % 10  -- 10 is the 0 key
     hl.bind(mainMod .. " + " .. key,         hl.dsp.focus({ workspace = i }))
@@ -38,8 +51,9 @@ hl.bind(mainMod .. " + Page_Up",           hl.dsp.focus({ workspace = "r-1" }))
 hl.bind(mainMod .. " + SHIFT + Page_Down", hl.dsp.window.move({ workspace = "r+1" }))
 hl.bind(mainMod .. " + SHIFT + Page_Up",   hl.dsp.window.move({ workspace = "r-1" }))
 
-hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
+-- Through this monitor's open workspaces; "m", unlike "r" above, skips empty ones
+hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "m+1" }))
+hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "m-1" }))
 
 hl.bind(mainMod .. " + grave",         hl.dsp.workspace.toggle_special("magic"))
 hl.bind(mainMod .. " + SHIFT + grave", hl.dsp.window.move({ workspace = "special:magic" }))
