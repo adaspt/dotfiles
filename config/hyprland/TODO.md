@@ -33,4 +33,4 @@
 
 - [ ] Lock screen in Quickshell
 - [ ] Tray icons in the bar
-- [ ] Show input sources
+- [x] Show input sources
