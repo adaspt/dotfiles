@@ -14,6 +14,7 @@ BarPill {
 
     Icon {
         anchors.verticalCenter: parent.verticalCenter
+        opacity: NetworkStatus.dimmed ? 0.5 : 1 // as the VPN key while connecting
         text: NetworkStatus.icon
     }
 

@@ -19,9 +19,15 @@ Singleton {
     readonly property bool limited: [NetworkConnectivity.None, NetworkConnectivity.Portal, NetworkConnectivity.Limited]
                                     .includes(Networking.connectivity)
 
-    readonly property string icon: !device ? (Networking.wifiEnabled ? "signal_wifi_off" : "wifi_off")
+    // Wi-Fi on but not connected: GNOME greys the icon (crossed out is Wi-Fi off)
+    readonly property bool dimmed: !device && Networking.wifiEnabled
+
+    // Arcs over a dot, like GNOME's and macOS's, fewer for a weaker signal. GNOME's steps
+    // (signalToIcon in its status/network.js): a signal often sits around 60%, and that's full.
+    readonly property string icon: !device ? (dimmed ? "wifi" : "wifi_off")
                                  : wired ? (limited ? "public_off" : "lan")
-                                 : limited ? "signal_wifi_bad"
-                                 : ["signal_wifi_0_bar", "network_wifi_1_bar", "network_wifi_2_bar",
-                                    "network_wifi_3_bar", "signal_wifi_4_bar"][Math.round(signal * 4)]
+                                 : limited ? "wifi_find"
+                                 : signal >= 0.5 ? "wifi"
+                                 : signal >= 0.4 ? "wifi_2_bar"
+                                 : "wifi_1_bar"
 }
