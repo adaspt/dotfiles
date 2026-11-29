@@ -19,7 +19,7 @@ packages=(
     hyprpolkitagent
     hyprlock hypridle
     quickshell
-    inter-font                     # the shell's font (Theme.qml)
+    inter-font                     # the shell's font (Theme.qml) and hyprlock's
     ttf-material-symbols-variable  # the shell's icons
     brightnessctl
     grim slurp
