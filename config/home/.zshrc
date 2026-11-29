@@ -70,7 +70,7 @@ export EDITOR='nano'
 
 # ---------- Aliases ----------
 alias cls='clear'
-alias ls='eza -a --color=auto --group-directories-first --icons=auto'
+alias ll='eza -l --color=auto --group-directories-first --icons=auto'
 alias la='eza -al --color=auto --group-directories-first --icons=auto'
 alias lt='eza -aT --color=auto --group-directories-first --icons=auto'
 alias grep='grep --color=auto'
