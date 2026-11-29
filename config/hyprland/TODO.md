@@ -33,4 +33,5 @@
 
 - [ ] Lock screen in Quickshell
 - [ ] Tray icons in the bar
+- [ ] Multi-monitor (each desk's positions, then test)
 - [x] Show input sources
