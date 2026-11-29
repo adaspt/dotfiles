@@ -11,7 +11,7 @@ Menu {
 
     readonly property bool empty: Notifications.kept.length === 0
 
-    name: "today" // SUPER+V, GNOME's
+    name: "today" // SUPER+N
     position: "middle"
     panelWidth: 400
     inset: 16

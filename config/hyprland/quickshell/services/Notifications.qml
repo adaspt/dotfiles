@@ -1,6 +1,7 @@
 pragma Singleton
 
 import Quickshell
+import Quickshell.Io
 import Quickshell.Services.Notifications
 import QtQuick
 
@@ -83,6 +84,15 @@ Singleton {
     function clear(): void {
         for (const n of server.trackedNotifications.values.slice())
             n.dismiss();
+    }
+
+    // SUPER+SHIFT+N: qs ipc call notifications clear
+    IpcHandler {
+        target: "notifications"
+
+        function clear(): void {
+            root.clear();
+        }
     }
 
     NotificationServer {
