@@ -8,6 +8,7 @@ Rectangle {
 
     property bool open: false
     default property alias content: row.data
+    property alias spacing: row.spacing
     signal clicked
 
     implicitWidth: row.implicitWidth + 16

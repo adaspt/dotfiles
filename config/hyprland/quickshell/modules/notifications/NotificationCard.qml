@@ -11,6 +11,9 @@ Rectangle {
 
     required property Notification modelData
     readonly property Notification n: modelData
+    property bool popup: false // times out, else it's in the Today list
+    property bool current: false // the keyboard's, in the list
+    signal used // an action ran: the app comes up
     readonly property NotificationAction defaultAction: n?.actions.find(a => a.identifier === "default") ?? null
     readonly property color tint: n?.urgency === NotificationUrgency.Low ? Qt.alpha(Theme.text, 0.7) : Theme.text
     readonly property int padding: 10
@@ -19,6 +22,16 @@ Rectangle {
     // The sender's own image if it has one (a photo, album art), else the app's icon
     readonly property string icon: !n ? ""
         : resolve(n.image) || resolve(n.appIcon) || resolve(DesktopEntries.byId(n.desktopEntry)?.icon ?? "")
+
+    // The app decides what its default action does, usually raising its window
+    function activate(): void {
+        if (defaultAction) {
+            defaultAction.invoke();
+            used();
+        } else {
+            n.dismiss();
+        }
+    }
 
     // A file or URL as it is, a theme icon only if the theme has it
     function resolve(source: string): string {
@@ -35,24 +48,25 @@ Rectangle {
 
     radius: Theme.radius
     color: Theme.surface
-    border.width: 1
-    border.color: n?.urgency === NotificationUrgency.Critical ? Theme.urgent : Theme.border
+    border.width: current ? 2 : 1
+    border.color: current ? Theme.accent
+                : n?.urgency === NotificationUrgency.Critical ? Theme.urgent
+                : Theme.border
 
     // Paused while the pointer is over the card, and starts over when it leaves
     Timer {
         interval: card.n ? Notifications.timeout(card.n) : 0
-        running: interval > 0 && !hover.hovered
-        onTriggered: card.n.expire()
+        running: card.popup && interval > 0 && !hover.hovered
+        onTriggered: Notifications.hidePopup(card.n)
     }
 
     HoverHandler {
         id: hover
     }
 
-    // The app decides what clicking does, usually raising its window
     MouseArea {
         anchors.fill: parent
-        onClicked: card.defaultAction ? card.defaultAction.invoke() : card.n.dismiss()
+        onClicked: card.activate()
     }
 
     Row {
@@ -76,7 +90,8 @@ Rectangle {
             StyledText {
                 width: parent.width - closeButton.width - 6
                 visible: text !== ""
-                text: card.n?.appName ?? ""
+                // Pop-ups are always now
+                text: [card.n?.appName, card.popup ? "" : Notifications.age(card.n)].filter(Boolean).join(" · ")
                 color: Qt.alpha(card.tint, 0.7)
                 font.weight: Font.Normal
                 elide: Text.ElideRight
@@ -137,7 +152,10 @@ Rectangle {
 
                             anchors.fill: parent
                             hoverEnabled: true
-                            onClicked: button.modelData.invoke()
+                            onClicked: {
+                                button.modelData.invoke();
+                                card.used();
+                            }
                         }
                     }
                 }

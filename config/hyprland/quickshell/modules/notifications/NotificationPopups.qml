@@ -7,7 +7,7 @@ import qs.services
 PanelWindow {
     screen: Screens.focused
     // Not the ListView's count: it doesn't update while the window is hidden
-    visible: Notifications.count > 0
+    visible: Notifications.popups.length > 0
 
     anchors {
         top: true
@@ -26,13 +26,15 @@ PanelWindow {
         id: list
 
         anchors.fill: parent
-        model: Notifications.model
+        model: Notifications.popupModel
         // The model adds at the end; this puts the newest on top
         verticalLayoutDirection: ListView.BottomToTop
         spacing: Theme.gap
         interactive: false
 
-        delegate: NotificationCard {}
+        delegate: NotificationCard {
+            popup: true
+        }
 
         add: Transition {
             NumberAnimation {
