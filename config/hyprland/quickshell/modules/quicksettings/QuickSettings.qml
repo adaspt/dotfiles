@@ -74,6 +74,14 @@ Menu {
                 checked: Vpn.active
                 onClicked: Vpn.toggle()
             }
+
+            Tile {
+                icon: DoNotDisturb.active ? "notifications_off" : "notifications"
+                title: "Do Not Disturb"
+                subtitle: DoNotDisturb.active && !DoNotDisturb.manual ? "While sharing" : ""
+                checked: DoNotDisturb.active
+                onClicked: DoNotDisturb.toggle()
+            }
         }
 
         // The sliders last: the least used

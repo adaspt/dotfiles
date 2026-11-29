@@ -86,6 +86,18 @@ Singleton {
             n.dismiss();
     }
 
+    // Ones already up would show in the share too
+    Connections {
+        target: DoNotDisturb
+
+        function onActiveChanged(): void {
+            if (DoNotDisturb.active)
+                for (const n of root.popups)
+                    if (n.urgency !== NotificationUrgency.Critical)
+                        root.hidePopup(n);
+        }
+    }
+
     // SUPER+SHIFT+N: qs ipc call notifications clear
     IpcHandler {
         target: "notifications"
@@ -118,9 +130,12 @@ Singleton {
             if (all.length >= root.maxKept)
                 (all.find(o => o.urgency !== NotificationUrgency.Critical) ?? all[0]).expire();
 
-            // Straight into the list while it's on screen
-            if (Menus.current === "today") {
+            // Straight into the list while it's on screen, or held back by Do Not Disturb: unread
+            // then, so the clock's dot shows it
+            const today = Menus.current === "today";
+            if (today)
                 root.seenId = n.id;
+            if (today || (DoNotDisturb.active && n.urgency !== NotificationUrgency.Critical)) {
                 if (n.transient)
                     n.expire();
                 return;

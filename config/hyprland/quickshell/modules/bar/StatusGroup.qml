@@ -3,7 +3,8 @@ import QtQuick
 import qs.components
 import qs.services
 
-// Network, volume and battery as one button, like GNOME's, for the quick settings panel
+// Do Not Disturb, network, VPN, volume and battery as one button, like GNOME's, for the quick
+// settings panel
 BarPill {
     id: group
 
@@ -11,6 +12,12 @@ BarPill {
 
     open: Menus.isOpen("quicksettings", screen)
     onClicked: Menus.toggle("quicksettings", screen, false)
+
+    Icon {
+        anchors.verticalCenter: parent.verticalCenter
+        visible: DoNotDisturb.active
+        text: "notifications_off"
+    }
 
     Icon {
         anchors.verticalCenter: parent.verticalCenter

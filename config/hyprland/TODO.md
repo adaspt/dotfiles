@@ -3,7 +3,6 @@
 ## Today
 
 - [x] Notification history
-- [ ] Do Not Disturb
 - [x] Unread dot
 - [ ] Slide-out animation when a notification closes
 - [ ] Calendar
@@ -18,10 +17,11 @@
 - [ ] Power mode
 - [ ] Keep awake
 - [ ] Microphone
-- [ ] Do Not Disturb (needs notification work first)
+- [x] Do Not Disturb
 - [ ] Night light (needs `hyprsunset`)
 - [ ] Dark style (shared with GNOME)
 - [ ] Tailscale (not installed yet)
+- [ ] Screen sharing indicator
 
 ## Launcher
 
