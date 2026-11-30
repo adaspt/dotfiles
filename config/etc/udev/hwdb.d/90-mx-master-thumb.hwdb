@@ -1,0 +1,7 @@
+# MX Master thumb button as Super, through any Logi Bolt receiver (046d:c548).
+# Over Bluetooth the mouse has another ID, so this doesn't apply.
+# ID_INPUT_KEY, as libinput takes key presses only from devices marked as having keys.
+# No comments below the match line: they break the record
+evdev:input:b0003v046DpC548e*-e0,1,2,4,k*
+ ID_INPUT_KEY=1
+ KEYBOARD_KEY_90006=leftmeta

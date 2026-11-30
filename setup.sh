@@ -55,8 +55,10 @@ system_setup() {
     sudo systemctl enable --now fstrim.timer paccache.timer btrfs-scrub@-.timer
 
     # Copied, not linked, as files in /etc have to be owned by root
-    echo "==> Copying config/etc to /etc: login screen settings and monitor layout"
+    echo "==> Copying config/etc to /etc: login screen settings and monitor layout, mouse button remap"
     sudo cp -r "$REPO_DIR/config/etc/." /etc/
+    sudo systemd-hwdb update  # compiles udev/hwdb.d for udev
+    sudo udevadm trigger --subsystem-match=input --sysname-match='event*'
     local form=desktop
     if compgen -G "/sys/class/power_supply/BAT*" >/dev/null; then form=laptop; fi
     echo "==> Setting idle suspend for a $form"
