@@ -9,3 +9,8 @@ record of what I've already reviewed.
 - Editing a file that already has staged changes is fine; just mention it.
 - Ask before running anything that changes the index or discards work, such as
   `git stash`, `git reset`, `git restore` or `git checkout -- <file>`.
+
+# Jira
+
+- Always read Jira tickets (keys like `ABC-123`, or links to them) with Claude in Chrome
+  (`mcp__claude-in-chrome__*`), which is signed in as me.

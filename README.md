@@ -6,7 +6,8 @@ GTX 1660 Super.
 - `config/hyprland/`: Hyprland's config, linked to `~/.config/hypr` by `setup.sh`, and its Quickshell
   desktop, linked by `1-desktop.sh`
 - `config/gnome.ini`: dark style and other settings for GTK apps, loaded by `1-desktop.sh`
-- `config/home/`: linked into `~` by `2-shell.sh`, so editing the files in `~` edits the repo
+- `config/home/`: linked into `~` by `2-shell.sh`, so editing the files in `~` edits the repo.
+  `.agents/AGENTS.md` holds the instructions for both Claude Code and Codex
 - `config/etc/`: login screen and mouse button files, copied to `/etc` by `setup.sh`
 
 ## Install
@@ -44,8 +45,8 @@ GTX 1660 Super.
    - `./3-onedrive.sh`: OneDrive sync. It asks you to sign in: open the link in Chrome, sign in,
      paste the address of the blank page you land on
    - `./4-restore.sh`: SSH keys, VPN and fonts from OneDrive's `Backup` folder. It asks for the
-     passphrase of the secrets archive. The VPN goes by the computer's name, so set that first:
-     `sudo hostnamectl set-hostname adas-lenovo`
+     passphrase of the secrets archive. The VPN goes by the computer's name. `setup.sh` names the
+     ThinkPad; on other PCs set it first, with Chrome closed: `sudo hostnamectl set-hostname <name>`
    - `./5-dev.sh`: VS Code, .NET, Azure CLI, Node.js, Claude Code, Codex and T3 Code
    - `./6-geforcenow.sh`: GeForce NOW
    - `./7-steam.sh`: Steam

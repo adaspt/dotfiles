@@ -35,6 +35,12 @@ while IFS= read -r -d '' file; do
     ln -sfn "$file" "$target"
 done < <(find "$REPO_DIR/config/home" -type f -print0)
 
+# One file for every coding agent, under the name each one reads
+echo "==> Linking ~/.agents/AGENTS.md for Claude Code and Codex"
+mkdir -p "$HOME/.claude" "$HOME/.codex"
+ln -sfn "$HOME/.agents/AGENTS.md" "$HOME/.claude/CLAUDE.md"
+ln -sfn "$HOME/.agents/AGENTS.md" "$HOME/.codex/AGENTS.md"
+
 # The SSH agent .zshrc points to: it saves key passphrases in the keyring
 echo "==> Enabling the SSH agent"
 systemctl --user enable --now gcr-ssh-agent.socket

@@ -7,10 +7,10 @@
   "modelSettings": {
     "claude-opus-5-5": {
       "effortLevel": "high",
-      "autoCompactWindow": 400000
+      "autoCompactWindow": "auto"
     }
   },
-  "theme": "dark",
+  "theme": "auto",
   "preferredNotifChannel": "auto",
   "agentPushNotifEnabled": true
 }

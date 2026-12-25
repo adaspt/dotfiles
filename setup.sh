@@ -55,6 +55,7 @@ main() {
 
     # The ThinkPad first: it has an NVIDIA GPU too
     if [[ $(cat /sys/class/dmi/id/product_name) == 21HF* ]]; then
+        setup_thinkpad_name
         setup_thinkpad_graphics
     elif gpu_id 0x10de >/dev/null; then
         setup_nvidia
@@ -74,6 +75,14 @@ main() {
     echo
     echo "Done. Restart and log in. SUPER+Return opens a terminal, SUPER+SHIFT+Return Chrome."
     echo "SUPER+SHIFT+Escape logs out."
+}
+
+# archinstall.json names every PC adas-framework. Here, before Chrome first runs: it won't open a
+# profile that was in use under another name. 4-restore.sh picks the VPN key by the name
+setup_thinkpad_name() {
+    [[ $(hostnamectl hostname) != adas-lenovo ]] || return 0
+    echo "==> ThinkPad: naming it adas-lenovo"
+    sudo hostnamectl set-hostname adas-lenovo
 }
 
 # ThinkPad P14s Gen 4 (machine type 21HF): switches off its defective NVIDIA RTX A500, and uses the
