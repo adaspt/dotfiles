@@ -22,6 +22,7 @@ packages=(
     hyprshutdown  # the power menu's log out, reboot and shut down
     libnotify     # notify-send, for the low battery warning
     nautilus      # SUPER+E
+    pavucontrol   # choosing the sound output and microphone, volume per app
 )
 sudo pacman -Syu --needed --noconfirm "${packages[@]}"
 

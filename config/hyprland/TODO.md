@@ -17,6 +17,7 @@
 - [ ] Power mode
 - [ ] Keep awake
 - [ ] Microphone
+- [ ] Sound output picker (`pavucontrol` until then)
 - [x] Do Not Disturb
 - [ ] Night light (needs `hyprsunset`)
 - [ ] Dark style (shared with GNOME)

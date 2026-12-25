@@ -18,7 +18,7 @@ Singleton {
     property bool loaded: false
     signal switched // not for the first read
 
-    // Like SUPER+SHIFT+Space (hypr/binds.lua)
+    // Like SUPER+I (hypr/binds.lua)
     function next(): void {
         Quickshell.execDetached(["hyprctl", "switchxkblayout", "all", "next"]);
     }

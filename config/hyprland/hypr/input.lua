@@ -1,6 +1,6 @@
 hl.config({
     input = {
-        -- SUPER+SHIFT+Space switches (binds.lua)
+        -- SUPER+I switches (binds.lua)
         kb_layout = "us,lt",
 
         numlock_by_default = true,  -- like the login screen
