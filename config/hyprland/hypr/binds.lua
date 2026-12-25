@@ -1,13 +1,16 @@
 local mainMod     = "SUPER"
 local terminal    = "ghostty"
+local browser     = "google-chrome-stable"
 local fileManager = "nautilus"
 
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
+hl.bind(mainMod .. " + SHIFT + Return", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + E",      hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + space",  hl.dsp.exec_cmd("qs ipc call launcher toggle"))
 hl.bind(mainMod .. " + SHIFT + space", hl.dsp.exec_cmd("hyprctl switchxkblayout all next"))
 hl.bind(mainMod .. " + Q",      hl.dsp.window.close())
 hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("qs ipc call powermenu toggle"))
+hl.bind(mainMod .. " + SHIFT + Escape", hl.dsp.exit())  -- logs out at once, without Quickshell
 hl.bind(mainMod .. " + S",      hl.dsp.exec_cmd("qs ipc call quicksettings toggle"))
 hl.bind(mainMod .. " + N",      hl.dsp.exec_cmd("qs ipc call today toggle"))
 hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("qs ipc call notifications clear"))

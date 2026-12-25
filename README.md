@@ -1,11 +1,11 @@
 # dotfiles
 
-Arch Linux with GNOME on a Framework laptop, a ThinkPad P14s Gen 4 and a desktop with an NVIDIA
+Arch Linux with Hyprland on a Framework laptop, a ThinkPad P14s Gen 4 and a desktop with an NVIDIA
 GTX 1660 Super.
 
-- `config/gnome.ini`: GNOME settings, loaded with `dconf load` by `setup.sh`
-- `config/etc/`: copied to `/etc`
-- `config/home/`: symlinked into `~`, so editing the files in `~` edits the repo
+- `config/hyprland/`: Hyprland's config, linked to `~/.config/hypr` by `setup.sh`, and its Quickshell
+  desktop, linked by `setup-hypr.sh`
+- `config/etc/`: `setup.sh` copies the login screen's files to `/etc`
 
 ## Install
 
@@ -23,31 +23,27 @@ GTX 1660 Super.
    archinstall --config-url https://raw.githubusercontent.com/adaspt/dotfiles/main/archinstall.json
    ```
 
-3. Log in to GNOME, connect to the network, open Ghostty and run:
+3. Log in on the text console, connect to Wi-Fi and run the setup:
 
    ```sh
+   nmcli --ask device wifi connect '<network>'
    curl -fsSL https://raw.githubusercontent.com/adaspt/dotfiles/main/setup.sh | bash
    ```
 
-   It asks you to sign in to OneDrive: open the link in Chrome, sign in, paste the address of the
-   blank page you land on. Then it asks for the secrets passphrase. Log out and back in afterwards.
+   It installs Hyprland, a login screen and Chrome, and clones this repo to
+   `~/Projects/personal/dotfiles`. Restart and log in: SUPER+Return opens a terminal,
+   SUPER+SHIFT+Return Chrome, SUPER+Q closes a window and SUPER+SHIFT+Escape logs out.
 
-   Keep your keyring password the same as your login password, so the login screen unlocks it.
-
-4. Then, from `~/Projects/personal/dotfiles`, the scripts this machine needs:
-
-   - ThinkPad: `./setup-lenovo.sh`, then restart
-   - Desktop: `./setup-desktop.sh`, then restart
-   - `./setup-dev.sh`: .NET, Azure CLI, Node.js
-   - `./setup-gaming.sh`: Steam and GeForce NOW. On the desktop, after `setup-desktop.sh`
-   - `./setup-hypr.sh`: Hyprland with Quickshell, next to GNOME
+4. Then, from `~/Projects/personal/dotfiles`, the scripts for the parts you want.
+   `./setup-hypr.sh` adds the Quickshell desktop.
 
 All scripts are safe to run again, e.g. after changing the repo.
 
 ## Troubleshooting
 
-- **Ctrl+Alt+F3** opens a text login. `journalctl -b -u gdm` shows login screen errors,
-  `journalctl --user -b` the GNOME session's, and `sudo systemctl disable gdm` boots to text
+- **Ctrl+Alt+F3** opens a text login. `journalctl -b -u greetd` shows login screen errors,
+  `journalctl --user -b` the session's, and `sudo systemctl disable greetd` boots to text
+- Wi-Fi: `nmtui`. Bluetooth: `bluetoothctl`
 - OneDrive: `journalctl --user -u onedrive -f`
 - Undo an update: `sudo snapper -c root list` lists the snapshots taken on every pacman and paru
   run, `sudo snapper -c root undochange 41..42` undoes one

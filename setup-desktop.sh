@@ -34,7 +34,7 @@ echo "==> Installing the NVIDIA driver"
 pacman -Q nvidia-open &>/dev/null || restart=1
 sudo pacman -Syu --needed --noconfirm nvidia-open nvidia-utils libva-nvidia-driver
 
-# Keep video memory through suspend. GDM also falls back to X11 on NVIDIA without them
+# Keep video memory through suspend
 sudo systemctl enable nvidia-suspend.service nvidia-hibernate.service nvidia-resume.service
 
 # The Arch wiki's advice for the NVIDIA driver: keeps nouveau out of the boot image

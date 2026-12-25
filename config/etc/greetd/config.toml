@@ -1,0 +1,9 @@
+# The login screen: greetd with tuigreet, a text one. It starts Hyprland, and F3 lists other sessions.
+
+[terminal]
+vt = 1
+
+[default_session]
+# The variables a display manager sets from Hyprland's session file; --cmd alone sets none
+command = "tuigreet --time --asterisks --remember --cmd start-hyprland --env XDG_SESSION_TYPE=wayland --env XDG_CURRENT_DESKTOP=Hyprland"
+user = "greeter"

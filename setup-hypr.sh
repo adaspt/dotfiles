@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Hyprland with a Quickshell shell, next to GNOME: pick it on the login screen.
-# Run it after setup.sh. Safe to run again any time.
+# The Quickshell desktop for Hyprland, which setup.sh installs. Run it after that. Safe to run again any time.
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -11,36 +10,29 @@ if [[ $EUID -eq 0 ]]; then
     exit 1
 fi
 
-echo "==> Installing Hyprland and Quickshell"
+echo "==> Installing Quickshell and the screenshot tools"
 packages=(
-    hyprland
-    xdg-desktop-portal-hyprland  # screen sharing; only an optional dependency of hyprland
-    xdg-desktop-portal-gtk       # file chooser, which the Hyprland portal lacks
-    hyprpolkitagent
-    hyprlock hypridle
     quickshell
     inter-font                     # the shell's font (Theme.qml) and hyprlock's
     ttf-material-symbols-variable  # the shell's icons
-    brightnessctl
     grim slurp
     hyprpicker  # freezes the screen while you select a screenshot
     satty
-    playerctl
-    hyprshutdown
+    hyprshutdown  # the power menu's log out, reboot and shut down
 )
 sudo pacman -Syu --needed --noconfirm "${packages[@]}"
 
 # Whole folders, not file by file like config/home, so new files show up without
 # running this again
-echo "==> Linking config/hyprland into ~/.config"
-for name in hypr quickshell satty; do
+echo "==> Linking the Quickshell and satty configs into ~/.config"
+for name in quickshell satty; do
     ln -sfnT "$CONFIG_DIR/$name" "$HOME/.config/$name"
 done
 # satty's output-filename
 mkdir -p "$HOME/Pictures/Screenshots"
 
 # VS Code picks a keyring by XDG_CURRENT_DESKTOP and doesn't recognise Hyprland,
-# so it says "OS keyring couldn't be identified". GNOME uses gnome-libsecret anyway.
+# so it says "OS keyring couldn't be identified".
 # argv.json isn't linked from the repo: VS Code keeps a per-machine crash-reporter-id
 # in it. It's JSON with comments, so it's edited with sed.
 argv="$HOME/.vscode/argv.json"
@@ -61,5 +53,5 @@ elif grep -qs '"password-store"' "$argv" &&
 fi
 
 echo
-echo "Done. Log out and pick Hyprland from the gear on the login screen."
+echo "Done. Log out and back in if this is the first time."
 echo "SUPER+Return opens ghostty, SUPER+Space the launcher, SUPER+Escape the power menu."

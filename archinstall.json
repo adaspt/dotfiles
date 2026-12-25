@@ -151,23 +151,25 @@
         "ghostty",
         "ttf-jetbrains-mono-nerd",
         "snap-pac",
-        "upower"
+        "upower",
+        "mesa",
+        "vulkan-intel",
+        "intel-media-driver",
+        "libva-intel-driver",
+        "vpl-gpu-rt",
+        "libvpl"
     ],
     "pacman_config": {
         "color": true,
         "parallel_downloads": 5
     },
     "profile_config": {
-        "gfx_driver": "Intel (open-source)",
-        "greeter": "gdm",
+        "gfx_driver": null,
+        "greeter": null,
         "profile": {
-            "custom_settings": {
-                "GNOME": {}
-            },
-            "details": [
-                "GNOME"
-            ],
-            "main": "Desktop"
+            "custom_settings": {},
+            "details": [],
+            "main": "Minimal"
         }
     },
     "script": null,
