@@ -41,6 +41,11 @@ GTX 1660 Super.
    - `./1-desktop.sh`: the Quickshell desktop. Log out and back in afterwards
    - `./2-shell.sh`: zsh, command-line tools and the dotfiles in `config/home`. Log out and back in
      afterwards
+   - `./3-onedrive.sh`: OneDrive sync. It asks you to sign in: open the link in Chrome, sign in,
+     paste the address of the blank page you land on
+   - `./4-restore.sh`: SSH keys, VPN and fonts from OneDrive's `Backup` folder. It asks for the
+     passphrase of the secrets archive. The VPN goes by the computer's name, so set that first:
+     `sudo hostnamectl set-hostname adas-lenovo`
 
 All scripts are safe to run again, e.g. after changing the repo.
 
@@ -60,14 +65,14 @@ All scripts are safe to run again, e.g. after changing the repo.
 ## Maintenance
 
 - Firmware updates: `fwupdmgr refresh && fwupdmgr update`
-- VPN: `nmcli connection up agersi-vpn`; it doesn't connect by itself
+- VPN: `nmcli connection up agersi-wg`; it doesn't connect by itself. Each PC has its own key, in
+  `Backup/agersi-<computer name>.conf` in OneDrive
 - Secrets archive, `Backup/secrets.tar.gz.age` in OneDrive: `ssh/`, copied into `~/.ssh` (keys
-  and `config`), and `agersi-vpn.conf`. To update it:
+  and `config`). To update it:
 
   ```sh
   mkdir -p ~/secrets/ssh && cd ~/secrets
   cp ~/.ssh/id_* ~/.ssh/known_hosts ~/.ssh/config ssh/
-  cp /path/to/agersi-vpn.conf .
-  tar -czf - ssh agersi-vpn.conf | age --passphrase --armor -o ~/OneDrive/Backup/secrets.tar.gz.age
+  tar -czf - ssh | age --passphrase --armor -o ~/OneDrive/Backup/secrets.tar.gz.age
   cd ~ && rm -rf ~/secrets
   ```
