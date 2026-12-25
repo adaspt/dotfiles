@@ -1,5 +1,5 @@
 # ThinkPad P14s Gen 4: its NVIDIA RTX A500 is defective, so every NVIDIA PCI device is removed at boot.
-# From EnvyControl. Installed by setup-lenovo.sh
+# From EnvyControl. Installed by setup.sh
 
 # USB xHCI host controller
 ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x0c0330", ATTR{power/control}="auto", ATTR{remove}="1"
