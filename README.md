@@ -46,6 +46,7 @@ GTX 1660 Super.
    - `./4-restore.sh`: SSH keys, VPN and fonts from OneDrive's `Backup` folder. It asks for the
      passphrase of the secrets archive. The VPN goes by the computer's name, so set that first:
      `sudo hostnamectl set-hostname adas-lenovo`
+   - `./5-dev.sh`: VS Code, .NET, Azure CLI, Node.js, Claude Code, Codex and T3 Code
 
 All scripts are safe to run again, e.g. after changing the repo.
 
