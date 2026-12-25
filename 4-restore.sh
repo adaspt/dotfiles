@@ -45,7 +45,7 @@ restore_vpn() {
     # Two PCs with the same key knock each other off the VPN
     if [[ $name == adas-framework && $(</sys/class/dmi/id/sys_vendor) != Framework ]]; then
         echo "Skipping the VPN: this PC still has the name every install gets, adas-framework."
-        echo "Rename it, like: sudo hostnamectl set-hostname adas-desktop. Then run this again."
+        echo "Rename it, like: sudo hostnamectl set-hostname adas-lenovo. Then run this again."
         return
     fi
     if [[ ! -f "$config" ]]; then

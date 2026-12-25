@@ -45,8 +45,8 @@ GTX 1660 Super.
    - `./3-onedrive.sh`: OneDrive sync. It asks you to sign in: open the link in Chrome, sign in,
      paste the address of the blank page you land on
    - `./4-restore.sh`: SSH keys, VPN and fonts from OneDrive's `Backup` folder. It asks for the
-     passphrase of the secrets archive. The VPN goes by the computer's name. `setup.sh` names the
-     ThinkPad; on other PCs set it first, with Chrome closed: `sudo hostnamectl set-hostname <name>`
+     passphrase of the secrets archive. The VPN goes by the computer's name, so set that first:
+     `sudo hostnamectl set-hostname adas-lenovo`
    - `./5-dev.sh`: VS Code, .NET, Azure CLI, Node.js, Claude Code, Codex and T3 Code
    - `./6-geforcenow.sh`: GeForce NOW
    - `./7-steam.sh`: Steam
