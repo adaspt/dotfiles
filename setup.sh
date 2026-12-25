@@ -2,8 +2,8 @@
 # Run it after archinstall, from the text login, as your normal user:
 #   curl -fsSL https://raw.githubusercontent.com/adaspt/dotfiles/main/setup.sh | bash
 # After a restart you log in to Hyprland with a terminal and Chrome, and this repo is in
-# ~/Projects/personal/dotfiles. setup-desktop.sh adds the Quickshell desktop, and the other setup-*.sh
-# scripts the rest. Safe to run again any time.
+# ~/Projects/personal/dotfiles. 1-desktop.sh adds the Quickshell desktop, and the other scripts
+# the rest. Safe to run again any time.
 set -euo pipefail
 
 REPO_DIR="$HOME/Projects/personal/dotfiles"
