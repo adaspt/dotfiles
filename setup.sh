@@ -59,12 +59,16 @@ main() {
         setup_nvidia
     fi
 
-    # Last, so if anything above fails, the PC still boots to the text login.
+    # After all that the desktop needs, so if any of it fails, the PC still boots to the text login.
     # Not --now, which would end this session. --force replaces another login screen, like GDM
     echo "==> Setting up the login screen"
     sudo install -Dm644 "$REPO_DIR/config/etc/greetd/config.toml" /etc/greetd/config.toml
     sudo install -Dm644 "$REPO_DIR/config/etc/pam.d/greetd" /etc/pam.d/greetd
     sudo systemctl enable --force greetd
+
+    setup_maintenance
+    setup_mouse
+    setup_battery
 
     echo
     echo "Done. Restart and log in. SUPER+Return opens a terminal, SUPER+SHIFT+Return Chrome."
@@ -106,6 +110,34 @@ setup_nvidia() {
         sudo sed -i -E '/^HOOKS=/ s/ kms\b//' /etc/mkinitcpio.conf
         sudo mkinitcpio -P
     fi
+}
+
+# Deletes old packages from pacman's cache weekly, keeping the last 3 versions of each.
+# fwupd updates firmware, by hand: fwupdmgr refresh && fwupdmgr update
+setup_maintenance() {
+    echo "==> Setting up package cache cleanup and fwupd"
+    sudo pacman -S --needed --noconfirm pacman-contrib fwupd
+    sudo systemctl enable --now paccache.timer
+}
+
+# MX Master thumb button as Super. Does nothing without that mouse
+setup_mouse() {
+    echo "==> Mapping the MX Master thumb button to Super"
+    sudo install -Dm644 "$REPO_DIR/config/etc/udev/hwdb.d/90-mx-master-thumb.hwdb" \
+        /etc/udev/hwdb.d/90-mx-master-thumb.hwdb
+    sudo systemd-hwdb update  # compiles hwdb.d for udev
+    sudo udevadm trigger --subsystem-match=input --sysname-match='event*'
+}
+
+# Stops charging at 80%, where UPower can: on the ThinkPad. UPower remembers it.
+# The Framework's limit is in its BIOS
+setup_battery() {
+    local battery device=org.freedesktop.UPower.Device
+    for battery in $(upower -e | grep /battery_); do
+        [[ $(busctl get-property org.freedesktop.UPower "$battery" $device ChargeThresholdSupported) == "b true" ]] || continue
+        echo "==> Limiting battery charge to 80%"
+        sudo busctl call org.freedesktop.UPower "$battery" $device EnableChargeThreshold b true
+    done
 }
 
 # gpu_id VENDOR: prints the PCI device ID of that vendor's first GPU, like a7a0. Fails if there's none

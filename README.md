@@ -7,7 +7,7 @@ GTX 1660 Super.
   desktop, linked by `1-desktop.sh`
 - `config/gnome.ini`: dark style and other settings for GTK apps, loaded by `1-desktop.sh`
 - `config/home/`: linked into `~` by `2-shell.sh`, so editing the files in `~` edits the repo
-- `config/etc/`: `setup.sh` copies the login screen's files to `/etc`
+- `config/etc/`: login screen and mouse button files, copied to `/etc` by `setup.sh`
 
 ## Install
 
