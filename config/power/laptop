@@ -1,6 +1,0 @@
-# 15 minutes on battery, 1 hour plugged in
-[org/gnome/settings-daemon/plugins/power]
-sleep-inactive-battery-type='suspend'
-sleep-inactive-battery-timeout=900
-sleep-inactive-ac-type='suspend'
-sleep-inactive-ac-timeout=3600
