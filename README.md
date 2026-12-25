@@ -6,6 +6,7 @@ GTX 1660 Super.
 - `config/hyprland/`: Hyprland's config, linked to `~/.config/hypr` by `setup.sh`, and its Quickshell
   desktop, linked by `1-desktop.sh`
 - `config/gnome.ini`: dark style and other settings for GTK apps, loaded by `1-desktop.sh`
+- `config/home/`: linked into `~` by `2-shell.sh`, so editing the files in `~` edits the repo
 - `config/etc/`: `setup.sh` copies the login screen's files to `/etc`
 
 ## Install
@@ -35,8 +36,11 @@ GTX 1660 Super.
    `~/Projects/personal/dotfiles`. Restart and log in: SUPER+Return opens a terminal,
    SUPER+SHIFT+Return Chrome, SUPER+Q closes a window and SUPER+SHIFT+Escape logs out.
 
-4. Then, from `~/Projects/personal/dotfiles`, the scripts for the parts you want.
-   `./1-desktop.sh` adds the Quickshell desktop.
+4. Then, from `~/Projects/personal/dotfiles`, the scripts for the parts you want:
+
+   - `./1-desktop.sh`: the Quickshell desktop. Log out and back in afterwards
+   - `./2-shell.sh`: zsh, command-line tools and the dotfiles in `config/home`. Log out and back in
+     afterwards
 
 All scripts are safe to run again, e.g. after changing the repo.
 
