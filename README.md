@@ -49,6 +49,7 @@ GTX 1660 Super.
    - `./5-dev.sh`: VS Code, .NET, Azure CLI, Node.js, Claude Code, Codex and T3 Code
    - `./6-geforcenow.sh`: GeForce NOW
    - `./7-steam.sh`: Steam
+   - `./8-apps.sh`: Loupe for images, mpv for video and audio, qBittorrent and Calculator
 
 All scripts are safe to run again, e.g. after changing the repo.
 

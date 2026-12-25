@@ -34,6 +34,7 @@ main() {
         hyprpolkitagent              # asks for the admin password
         hyprlock hypridle
         brightnessctl playerctl      # brightness and media keys
+        rtkit                        # realtime priority, so PipeWire audio doesn't crackle under load
     )
     sudo pacman -Syu --needed --noconfirm "${packages[@]}"
 
