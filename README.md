@@ -4,7 +4,8 @@ Arch Linux with Hyprland on a Framework laptop, a ThinkPad P14s Gen 4 and a desk
 GTX 1660 Super.
 
 - `config/hyprland/`: Hyprland's config, linked to `~/.config/hypr` by `setup.sh`, and its Quickshell
-  desktop, linked by `setup-hypr.sh`
+  desktop, linked by `setup-desktop.sh`
+- `config/gnome.ini`: dark style and other settings for GTK apps, loaded by `setup-desktop.sh`
 - `config/etc/`: `setup.sh` copies the login screen's files to `/etc`
 
 ## Install
@@ -35,7 +36,7 @@ GTX 1660 Super.
    SUPER+SHIFT+Return Chrome, SUPER+Q closes a window and SUPER+SHIFT+Escape logs out.
 
 4. Then, from `~/Projects/personal/dotfiles`, the scripts for the parts you want.
-   `./setup-hypr.sh` adds the Quickshell desktop.
+   `./setup-desktop.sh` adds the Quickshell desktop.
 
 All scripts are safe to run again, e.g. after changing the repo.
 

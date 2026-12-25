@@ -24,6 +24,6 @@ Singleton {
     readonly property int pillSize: 18
     readonly property int barHeight: pillSize + 2 * gap // the same gap around the pills as around windows
 
-    // Copied there by setup.sh; GNOME and hyprlock use the same one
-    readonly property string wallpaper: "file://" + Quickshell.env("HOME") + "/Pictures/Wallpapers/arch-01.png"
+    // hyprlock uses the same one
+    readonly property string wallpaper: "file://" + Quickshell.env("HOME") + "/.config/hypr/wallpaper.png"
 }

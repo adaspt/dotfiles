@@ -1,6 +1,6 @@
 hl.config({
     input = {
-        -- The same layouts as GNOME (config/gnome.ini). SUPER+SHIFT+Space switches (binds.lua)
+        -- SUPER+SHIFT+Space switches (binds.lua)
         kb_layout = "us,lt",
 
         numlock_by_default = true,  -- like the login screen
