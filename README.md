@@ -47,6 +47,8 @@ GTX 1660 Super.
      passphrase of the secrets archive. The VPN goes by the computer's name, so set that first:
      `sudo hostnamectl set-hostname adas-lenovo`
    - `./5-dev.sh`: VS Code, .NET, Azure CLI, Node.js, Claude Code, Codex and T3 Code
+   - `./6-geforcenow.sh`: GeForce NOW
+   - `./7-steam.sh`: Steam
 
 All scripts are safe to run again, e.g. after changing the repo.
 
