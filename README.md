@@ -45,9 +45,8 @@ GTX 1660 Super.
    - `./2-shell.sh`: zsh with Powerlevel10k. Log out and back in afterwards
    - `./3-onedrive.sh`: OneDrive sync. It asks you to sign in: open the link in Chrome, sign in,
      paste the address of the blank page you land on
-   - `./4-restore.sh`: SSH keys, VPN and fonts from OneDrive's `Backup` folder. It asks for the
-     passphrase of `ssh.tar.gz.age`. The VPN goes by the computer's name, so set that first:
-     `sudo hostnamectl set-hostname adas-lenovo`
+   - `./4-restore.sh`: SSH keys and fonts from OneDrive's `Backup` folder. It asks for the
+     passphrase of `ssh.tar.gz.age`
    - `./5-dev.sh`: VS Code, .NET, Azure CLI, Node.js, Claude Code, Codex and T3 Code
    - `./6-geforcenow.sh`: GeForce NOW
    - `./7-steam.sh`: Steam
@@ -73,8 +72,6 @@ All scripts are safe to run again, e.g. after changing the repo.
 ## Maintenance
 
 - Firmware updates: `fwupdmgr refresh && fwupdmgr update`
-- VPN: `nmcli connection up agersi-wg`; it doesn't connect by itself. Each PC has its own key, in
-  `Backup/agersi-<computer name>.conf` in OneDrive
 - SSH keys, `config` and `known_hosts`: `Backup/ssh.tar.gz.age` in OneDrive, unpacked into
   `~/.ssh`. To update it:
 
