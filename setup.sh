@@ -18,13 +18,36 @@ main() {
     # Over HTTPS, as there's no SSH key yet
     [[ -d "$REPO_DIR/.git" ]] || git clone https://github.com/adaspt/dotfiles.git "$REPO_DIR"
 
-    # snap-pac snapshots nothing without this config. Before the update, so the update is the
-    # first thing snapshotted
+    # Before the update, so the update is the first thing snapshotted
+    setup_snapper
+    install_packages
+    install_paru_and_chrome
+    link_hyprland_config
+    setup_graphics
+    # After all that the desktop needs, so if any of it fails, the PC still boots to the text login
+    setup_login_screen
+    link_dotfiles
+    link_agent_instructions
+    setup_ssh_agent
+    setup_linger
+    setup_maintenance
+    setup_mouse
+    setup_battery
+
+    echo
+    echo "Done. Restart and log in. SUPER+Return opens a terminal, SUPER+SHIFT+Return Chrome."
+    echo "SUPER+SHIFT+Escape logs out."
+}
+
+# snap-pac snapshots nothing without this config
+setup_snapper() {
     echo "==> Setting up Snapper snapshots of /"
     [[ -f /etc/snapper/configs/root ]] || sudo snapper -c root create-config /
     sudo systemctl enable --now snapper-cleanup.timer
+}
 
-    echo "==> Updating the system and installing Hyprland and the login screen"
+install_packages() {
+    echo "==> Updating the system and installing Hyprland, the login screen and command-line tools"
     local packages=(
         greetd greetd-tuigreet
         gnome-keyring
@@ -35,9 +58,13 @@ main() {
         hyprlock hypridle
         brightnessctl playerctl      # brightness and media keys
         rtkit                        # realtime priority, so PipeWire audio doesn't crackle under load
+        tmux eza fzf zoxide yazi
+        less bat btop htop fd ripgrep jq rsync lazygit 7zip
     )
     sudo pacman -Syu --needed --noconfirm "${packages[@]}"
+}
 
+install_paru_and_chrome() {
     echo "==> Installing paru and Chrome"
     if ! command -v paru >/dev/null; then
         local build_dir
@@ -47,33 +74,22 @@ main() {
         rm -rf "$build_dir"
     fi
     paru -S --needed --noconfirm --skipreview google-chrome
+}
 
-    # The whole folder, so new files show up without running this again
+# The whole folder, so new files show up without running this again
+link_hyprland_config() {
     echo "==> Linking the Hyprland config"
     mkdir -p "$HOME/.config"
     ln -sfnT "$REPO_DIR/config/hyprland/hypr" "$HOME/.config/hypr"
+}
 
+setup_graphics() {
     # The ThinkPad first: it has an NVIDIA GPU too
     if [[ $(cat /sys/class/dmi/id/product_name) == 21HF* ]]; then
         setup_thinkpad_graphics
     elif gpu_id 0x10de >/dev/null; then
-        setup_nvidia
+        setup_nvidia_graphics
     fi
-
-    # After all that the desktop needs, so if any of it fails, the PC still boots to the text login.
-    # Not --now, which would end this session. --force replaces another login screen, like GDM
-    echo "==> Setting up the login screen"
-    sudo install -Dm644 "$REPO_DIR/config/etc/greetd/config.toml" /etc/greetd/config.toml
-    sudo install -Dm644 "$REPO_DIR/config/etc/pam.d/greetd" /etc/pam.d/greetd
-    sudo systemctl enable --force greetd
-
-    setup_maintenance
-    setup_mouse
-    setup_battery
-
-    echo
-    echo "Done. Restart and log in. SUPER+Return opens a terminal, SUPER+SHIFT+Return Chrome."
-    echo "SUPER+SHIFT+Escape logs out."
 }
 
 # ThinkPad P14s Gen 4 (machine type 21HF): switches off its defective NVIDIA RTX A500, and uses the
@@ -98,7 +114,7 @@ setup_thinkpad_graphics() {
 }
 
 # Any other PC with an NVIDIA GPU. nvidia-open supports GTX 16xx, RTX 20xx and newer
-setup_nvidia() {
+setup_nvidia_graphics() {
     echo "==> Installing the NVIDIA driver"
     # libva-nvidia-driver decodes video in browsers
     sudo pacman -S --needed --noconfirm nvidia-open nvidia-utils libva-nvidia-driver
@@ -111,6 +127,46 @@ setup_nvidia() {
         sudo sed -i -E '/^HOOKS=/ s/ kms\b//' /etc/mkinitcpio.conf
         sudo mkinitcpio -P
     fi
+}
+
+# Not --now, which would end this session. --force replaces another login screen, like GDM
+setup_login_screen() {
+    echo "==> Setting up the login screen"
+    sudo install -Dm644 "$REPO_DIR/config/etc/greetd/config.toml" /etc/greetd/config.toml
+    sudo install -Dm644 "$REPO_DIR/config/etc/pam.d/greetd" /etc/pam.d/greetd
+    sudo systemctl enable --force greetd
+}
+
+# File by file, so folders like ~/.claude keep their other files. Replaces files already there.
+# 2-shell.sh links the zsh files
+link_dotfiles() {
+    echo "==> Linking config/home into ~"
+    local file target
+    while IFS= read -r -d '' file; do
+        target="$HOME/${file#"$REPO_DIR/config/home/"}"
+        mkdir -p "$(dirname "$target")"
+        ln -sfn "$file" "$target"
+    done < <(find "$REPO_DIR/config/home" -type f ! -name .zshrc ! -name .p10k.zsh -print0)
+}
+
+# One file for every coding agent, under the name each one reads
+link_agent_instructions() {
+    echo "==> Linking ~/.agents/AGENTS.md for Claude Code and Codex"
+    mkdir -p "$HOME/.claude" "$HOME/.codex"
+    ln -sfn "$HOME/.agents/AGENTS.md" "$HOME/.claude/CLAUDE.md"
+    ln -sfn "$HOME/.agents/AGENTS.md" "$HOME/.codex/AGENTS.md"
+}
+
+# Saves key passphrases in the keyring. Hyprland's env.lua and .zshrc point SSH to it
+setup_ssh_agent() {
+    echo "==> Enabling the SSH agent"
+    systemctl --user enable --now gcr-ssh-agent.socket
+}
+
+# Keeps tmux sessions running after you log out
+setup_linger() {
+    echo "==> Enabling linger"
+    sudo loginctl enable-linger "$USER"
 }
 
 # Deletes old packages from pacman's cache weekly, keeping the last 3 versions of each.

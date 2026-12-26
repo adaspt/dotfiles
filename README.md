@@ -6,8 +6,9 @@ GTX 1660 Super.
 - `config/hyprland/`: Hyprland's config, linked to `~/.config/hypr` by `setup.sh`, and its Quickshell
   desktop, linked by `1-desktop.sh`
 - `config/gnome.ini`: dark style and other settings for GTK apps, loaded by `1-desktop.sh`
-- `config/home/`: linked into `~` by `2-shell.sh`, so editing the files in `~` edits the repo.
-  `.agents/AGENTS.md` holds the instructions for both Claude Code and Codex
+- `config/home/`: linked into `~` by `setup.sh`, and the zsh files by `2-shell.sh`, so editing the
+  files in `~` edits the repo. `.agents/AGENTS.md` holds the instructions for both Claude Code and
+  Codex
 - `config/etc/`: login screen and mouse button files, copied to `/etc` by `setup.sh`
 
 ## Install
@@ -33,15 +34,15 @@ GTX 1660 Super.
    curl -fsSL https://raw.githubusercontent.com/adaspt/dotfiles/main/setup.sh | bash
    ```
 
-   It installs Hyprland, a login screen and Chrome, and clones this repo to
-   `~/Projects/personal/dotfiles`. Restart and log in: SUPER+Return opens a terminal,
-   SUPER+SHIFT+Return Chrome, SUPER+Q closes a window and SUPER+SHIFT+Escape logs out.
+   It installs Hyprland, a login screen, command-line tools and Chrome, clones this repo to
+   `~/Projects/personal/dotfiles` and links the dotfiles in `config/home`. Restart and log in:
+   SUPER+Return opens a terminal, SUPER+SHIFT+Return Chrome, SUPER+Q closes a window and
+   SUPER+SHIFT+Escape logs out.
 
 4. Then, from `~/Projects/personal/dotfiles`, the scripts for the parts you want:
 
    - `./1-desktop.sh`: the Quickshell desktop. Log out and back in afterwards
-   - `./2-shell.sh`: zsh, command-line tools and the dotfiles in `config/home`. Log out and back in
-     afterwards
+   - `./2-shell.sh`: zsh with Powerlevel10k. Log out and back in afterwards
    - `./3-onedrive.sh`: OneDrive sync. It asks you to sign in: open the link in Chrome, sign in,
      paste the address of the blank page you land on
    - `./4-restore.sh`: SSH keys, VPN and fonts from OneDrive's `Backup` folder. It asks for the
