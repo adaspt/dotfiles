@@ -53,6 +53,7 @@ GTX 1660 Super.
    - `./8-apps.sh`: Loupe for images, mpv for video and audio, qBittorrent, Text Editor and
      Calculator
    - `./9-ssh-server.sh`: SSH server that lets in the keys from github.com/adaspt.keys, or the password
+   - `./10-netbird.sh`: NetBird VPN. It opens Chrome to sign in
 
 All scripts are safe to run again, e.g. after changing the repo.
 
@@ -62,6 +63,7 @@ All scripts are safe to run again, e.g. after changing the repo.
   `journalctl --user -b` the session's, and `sudo systemctl disable greetd` boots to text
 - Wi-Fi: `nmtui`. Bluetooth: `bluetoothctl`
 - OneDrive: `journalctl --user -u onedrive -f`
+- NetBird: `netbird status`, `journalctl -u netbird@main`. When the sign-in expires: `netbird up`
 - Undo an update: `sudo snapper -c root list` lists the snapshots taken on every pacman and paru
   run, `sudo snapper -c root undochange 41..42` undoes one
 - Desktop: `nvidia-smi` should show the GTX 1660 SUPER. `journalctl -u sshd` shows SSH logins and
