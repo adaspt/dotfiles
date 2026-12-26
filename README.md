@@ -46,7 +46,7 @@ GTX 1660 Super.
    - `./3-onedrive.sh`: OneDrive sync. It asks you to sign in: open the link in Chrome, sign in,
      paste the address of the blank page you land on
    - `./4-restore.sh`: SSH keys, VPN and fonts from OneDrive's `Backup` folder. It asks for the
-     passphrase of the secrets archive. The VPN goes by the computer's name, so set that first:
+     passphrase of `ssh.tar.gz.age`. The VPN goes by the computer's name, so set that first:
      `sudo hostnamectl set-hostname adas-lenovo`
    - `./5-dev.sh`: VS Code, .NET, Azure CLI, Node.js, Claude Code, Codex and T3 Code
    - `./6-geforcenow.sh`: GeForce NOW
@@ -75,12 +75,10 @@ All scripts are safe to run again, e.g. after changing the repo.
 - Firmware updates: `fwupdmgr refresh && fwupdmgr update`
 - VPN: `nmcli connection up agersi-wg`; it doesn't connect by itself. Each PC has its own key, in
   `Backup/agersi-<computer name>.conf` in OneDrive
-- Secrets archive, `Backup/secrets.tar.gz.age` in OneDrive: `ssh/`, copied into `~/.ssh` (keys
-  and `config`). To update it:
+- SSH keys, `config` and `known_hosts`: `Backup/ssh.tar.gz.age` in OneDrive, unpacked into
+  `~/.ssh`. To update it:
 
   ```sh
-  mkdir -p ~/secrets/ssh && cd ~/secrets
-  cp ~/.ssh/id_* ~/.ssh/known_hosts ~/.ssh/config ssh/
-  tar -czf - ssh | age --passphrase --armor -o ~/OneDrive/Backup/secrets.tar.gz.age
-  cd ~ && rm -rf ~/secrets
+  cd ~/.ssh
+  tar -czf - config known_hosts id_* | age --passphrase --armor -o ~/OneDrive/Backup/ssh.tar.gz.age
   ```

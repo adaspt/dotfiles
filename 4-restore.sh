@@ -8,11 +8,11 @@ BACKUP="$HOME/OneDrive/Backup"
 die() { echo "$*" >&2; exit 1; }
 
 [[ $EUID -ne 0 ]] || die "Run this as your normal user, not root."
-[[ -f "$BACKUP/secrets.tar.gz.age" ]] || die "$BACKUP/secrets.tar.gz.age not found. Run 3-onedrive.sh first."
+[[ -f "$BACKUP/ssh.tar.gz.age" ]] || die "$BACKUP/ssh.tar.gz.age not found. Run 3-onedrive.sh first."
 
-# Decrypted secrets: on a tmpfs only this user can read, deleted on exit
-SECRETS_DIR=$(mktemp -d -p "$XDG_RUNTIME_DIR" dotfiles-secrets.XXXXXX)
-trap 'rm -rf "$SECRETS_DIR"' EXIT
+# For the VPN's key: on a tmpfs only this user can read, deleted on exit
+TEMP_DIR=$(mktemp -d -p "$XDG_RUNTIME_DIR" dotfiles-restore.XXXXXX)
+trap 'rm -rf "$TEMP_DIR"' EXIT
 
 main() {
     restore_ssh
@@ -27,9 +27,8 @@ restore_ssh() {
     mkdir -p "$HOME/.ssh"
     if [[ ! -f "$HOME/.ssh/id_ed25519" ]]; then
         sudo pacman -Syu --needed --noconfirm age
-        echo "==> Copying SSH keys and config: enter the passphrase of the secrets archive"
-        age --decrypt "$BACKUP/secrets.tar.gz.age" | tar -xz -C "$SECRETS_DIR"
-        cp -r "$SECRETS_DIR/ssh/." "$HOME/.ssh/"
+        echo "==> Restoring SSH keys, config and known hosts: enter the passphrase of ssh.tar.gz.age"
+        age --decrypt "$BACKUP/ssh.tar.gz.age" | tar -xz -C "$HOME/.ssh"
     fi
     chmod -R go-rwx "$HOME/.ssh"
 }
@@ -55,8 +54,8 @@ restore_vpn() {
 
     # NetworkManager names the connection after the file
     echo "==> Importing the WireGuard VPN"
-    cp "$config" "$SECRETS_DIR/agersi-wg.conf"
-    nmcli connection import type wireguard file "$SECRETS_DIR/agersi-wg.conf"
+    cp "$config" "$TEMP_DIR/agersi-wg.conf"
+    nmcli connection import type wireguard file "$TEMP_DIR/agersi-wg.conf"
     # Not connected automatically: nmcli connection up agersi-wg
     nmcli connection modify agersi-wg connection.autoconnect no
     nmcli connection down agersi-wg || true
